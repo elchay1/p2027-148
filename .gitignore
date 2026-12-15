@@ -1,4 +1,4 @@
-# Large media & archive files (already copied locally; exceed GitHub 100 MB limit)
+# Large media & archive files (exceed GitHub 100 MB limit; keep locally or in OneDrive)
 *.mp4
 *.aac
 *.wav
@@ -10,7 +10,10 @@
 *.docx
 *.pdf
 
-# Vivado / Vitis / Vitis HLS generated build artifacts
+# Local extracted reference repositories (Dolev / Matan) — never push upstream zips into our repo
+reference/
+
+# Vivado / Vitis / Vitis HLS generated build artifacts & machine-local configs
 work/
 *.jou
 *.log
@@ -23,6 +26,13 @@ work/
 *.elf
 *.o
 *.d
+*.wdb
+*.vcd
+*.pb
+*.backup.jou
+*.backup.log
+webtalk*
+hs_err_pid*.log
 *.cache/
 *.hw/
 *.ip_user_files/
@@ -30,7 +40,13 @@ work/
 *.sim/
 *.gen/
 .Xil/
+
+# Python / Virtualenvs / IDE / OS
 __pycache__/
 *.pyc
+.venv/
+venv/
+.vscode/
+.idea/
 .DS_Store
 Thumbs.db
