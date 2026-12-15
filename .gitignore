@@ -1,0 +1,36 @@
+# Large media & archive files (already copied locally; exceed GitHub 100 MB limit)
+*.mp4
+*.aac
+*.wav
+*.zip
+*.tar.gz
+*.7z
+
+# Reference binaries / Office docs (keep out of git unless explicitly added)
+*.docx
+*.pdf
+
+# Vivado / Vitis / Vitis HLS generated build artifacts
+work/
+*.jou
+*.log
+*.str
+*.dcp
+*.bit
+*.bin
+*.xsa
+*.mmi
+*.elf
+*.o
+*.d
+*.cache/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+*.gen/
+.Xil/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
