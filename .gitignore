@@ -9,6 +9,7 @@
 # Reference binaries / Office docs (keep out of git unless explicitly added)
 *.docx
 *.pdf
+!project_docs/guides/*.pdf
 
 # Local extracted reference repositories (Dolev / Matan) — never push upstream zips into our repo
 reference/

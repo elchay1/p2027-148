@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>המדריך המלא לניסוי ה-Sanity Demo — פרויקט p-2027-148</title>
+<style>
+  @page {
+    size: A4;
+    margin: 15mm 14mm 16mm 14mm;
+    @bottom-center {
+      content: "פרויקט גמר BGU p-2027-148 | מדריך ניסוי Sanity Demo (Xilinx 2022.2) | עמוד " counter(page) " מתוך " counter(pages);
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 8.5pt;
+      color: #64748b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", "Heebo", Arial, sans-serif;
+    color: #0f172a;
+    background: #ffffff;
+    line-height: 1.6;
+    font-size: 10.5pt;
+    margin: 0;
+    padding: 0;
+  }
+  .hero {
+    background: linear-gradient(135deg, #064e3b 0%, #0f766e 55%, #1d4ed8 100%);
+    color: #ffffff;
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin-bottom: 18px;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 3px 11px;
+    border-radius: 999px;
+    font-size: 8.5pt;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .hero h1 {
+    margin: 0 0 6px 0;
+    font-size: 20pt;
+    line-height: 1.25;
+  }
+  .hero p {
+    margin: 0;
+    font-size: 10.5pt;
+    color: #e2e8f0;
+  }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255,255,255,0.22);
+    font-size: 8.8pt;
+    color: #cbd5e1;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 14px 0 18px 0;
+  }
+  .kpi-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-top: 3px solid #16a34a;
+    border-radius: 10px;
+    padding: 10px 12px;
+    text-align: center;
+  }
+  .kpi-card.blue { border-top-color: #2563eb; }
+  .kpi-card.teal { border-top-color: #0d9488; }
+  .kpi-card.purple { border-top-color: #7c3aed; }
+  .kpi-val {
+    font-size: 14pt;
+    font-weight: 800;
+    color: #0f172a;
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+  .kpi-val.pass { color: #15803d; }
+  .kpi-lbl {
+    font-size: 8.3pt;
+    color: #475569;
+    margin-top: 2px;
+  }
+  h2 {
+    font-size: 14pt;
+    color: #0f766e;
+    border-bottom: 2px solid #ccfbf1;
+    padding-bottom: 5px;
+    margin: 22px 0 10px 0;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 11.2pt;
+    color: #1e3a8a;
+    margin: 14px 0 6px 0;
+    page-break-after: avoid;
+  }
+  p { margin: 6px 0 10px 0; }
+  ul, ol { margin: 6px 0 10px 0; padding-right: 20px; }
+  li { margin-bottom: 4px; }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    background: #f1f5f9;
+    color: #0f172a;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 9.2pt;
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+  .code-box {
+    background: #0f172a;
+    color: #e2e8f0;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 8.7pt;
+    line-height: 1.5;
+    padding: 12px 15px;
+    border-radius: 10px;
+    direction: ltr;
+    text-align: left;
+    white-space: pre;
+    margin: 10px 0;
+    break-inside: avoid;
+  }
+  .code-box .cm { color: #94a3b8; }
+  .code-box .kw { color: #38bdf8; font-weight: bold; }
+  .code-box .pr { color: #c084fc; font-weight: bold; }
+  .code-box .num { color: #fbbf24; }
+  .figure-box {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 12px 14px 10px 14px;
+    margin: 12px 0 16px 0;
+    break-inside: avoid;
+    box-shadow: 0 1px 3px rgba(15,23,42,0.05);
+  }
+  .figure-title {
+    font-size: 9.5pt;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .figure-tag {
+    background: #ccfbf1;
+    color: #0f766e;
+    font-size: 8pt;
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
+  .figure-cap {
+    font-size: 8.5pt;
+    color: #475569;
+    margin-top: 6px;
+    border-top: 1px dashed #e2e8f0;
+    padding-top: 5px;
+  }
+  .callout {
+    border-radius: 10px;
+    padding: 11px 14px;
+    margin: 10px 0 14px 0;
+    break-inside: avoid;
+    border-right: 4px solid #0d9488;
+    background: #f0fdfa;
+  }
+  .callout.blue {
+    border-right-color: #2563eb;
+    background: #eff6ff;
+  }
+  .callout-title {
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: #0f172a;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 14px 0;
+    font-size: 9.1pt;
+    break-inside: avoid;
+  }
+  th {
+    background: #0f766e;
+    color: #ffffff;
+    font-weight: 600;
+    padding: 7px 9px;
+    text-align: right;
+  }
+  td {
+    border-bottom: 1px solid #e2e8f0;
+    padding: 6px 9px;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .badge-pass {
+    display: inline-block;
+    background: #dcfce7;
+    color: #166534;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size: 8.2pt;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    break-inside: avoid;
+  }
+  .card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 11px 13px;
+  }
+  .hero code {
+    background: rgba(255,255,255,0.2);
+    color: #ffffff;
+    border: 1px solid rgba(255,255,255,0.25);
+  }
+  th code {
+    background: rgba(255,255,255,0.2);
+    color: #ffffff;
+  }
+  .nowrap { white-space: nowrap; }
+  .page-break { page-break-before: always; }
+  svg { width: 100%; height: auto; display: block; direction: ltr; }
+  svg text { direction: ltr; unicode-bidi: plaintext; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">הוכחת היתכנות אוטומטית (Sanity Demo) — פרויקט BGU p-2027-148</div>
+  <h1>מדריך ניסוי ה-Sanity Demo: סביבת Antigravity ↔ Xilinx 2022.2</h1>
+  <p>תיעוד מלא, חזותי וברור של בלוק הדמו <code>sanity_event_binner</code> — הוכחה חיה ללולאת הסוכנים האוטומטית שד"ר ארז מנור ביקש (Python Golden → Vitis HLS 2022.2 → אימות Bit-Exact → Vivado 2022.2 Block Design)</p>
+  <div class="hero-meta">
+    <span><strong>בלוק:</strong> sanity_event_binner (hw/sanity_demo)</span>
+    <span><strong>כלים:</strong> Vitis HLS 2022.2 + Vivado 2022.2</span>
+    <span><strong>רכיב יעד:</strong> xczu3eg-sbva484-1-e @ 100 MHz</span>
+    <span><strong>תאריך ריצה:</strong> 16/12/2026 (93 שניות)</span>
+  </div>
+</div>
+
+<!-- KPIs -->
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-val pass">102 / 102 PASS</div>
+    <div class="kpi-lbl">אימות Bit-Exact (0 שגיאות)</div>
+  </div>
+  <div class="kpi-card blue">
+    <div class="kpi-val">319.64 MHz</div>
+    <div class="kpi-lbl">Fmax משוער (יעד 100 MHz)</div>
+  </div>
+  <div class="kpi-card teal">
+    <div class="kpi-val">II = 1</div>
+    <div class="kpi-lbl">פייפליין מלא (פעימה/מחזור)</div>
+  </div>
+  <div class="kpi-card purple">
+    <div class="kpi-val">660 LUT / 0 DSP</div>
+    <div class="kpi-lbl">ניצולת (&lt;1%) + Vivado BD PASS</div>
+  </div>
+</div>
+
+<!-- SECTION 1 -->
+<h2>1. למה בנינו את הניסוי הזה? (הקשר להנחיות ארז)</h2>
+<p>
+  בפגישה מיום 03/12/2026, ד"ר ארז מנור הגדיר שיטת עבודה חד-משמעית לפרויקט: במקום לשבת ולכתוב קוד RTL/HLS ידנית או להעתיק מדולב (שעבד ב-2024.2), <strong>99% מהמאמץ ההנדסי צריך להשקיע בבניית סביבת סוכני AI ב-Antigravity</strong> שמדברת ישירות עם כלי <strong>Vivado ו-Vitis HLS 2022.2</strong>, בונה בלוקים מחדש, מאמתת אותם אוטומטית מול ה-Python Golden Model, ומוסיפה אותם ל-Vivado Block Design.
+</p>
+<p>
+  כדי להוכיח שכל השרשרת הזו באמת עובדת במחשב המעבדה (ולא רק על הנייר), בנינו <strong>בלוק דמו קטן אך אמיתי לחלוטין</strong> בשם <code>sanity_event_binner</code> שמשתמש <strong>בדיוק באותם ממשקים של הפרויקט האמיתי</strong> (<code>AXI4-Stream</code> עם <code>TUSER[0]</code> לסגירת 1 ms + <code>AXI4-Lite</code> לבקרה וסטטוס).
+</p>
+
+<!-- FIGURE 1: MULTI-AGENT LOOP -->
+<div class="figure-box">
+  <div class="figure-title"><span class="figure-tag">איור 1</span> לולאת 3 הסוכנים ו-4 שלבי הריצה האוטומטית (פקודה אחת — 93 שניות!)</div>
+  <svg viewBox="0 0 900 205" xmlns="http://www.w3.org/2000/svg" dir="ltr">
+    <defs>
+      <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+      </marker>
+    </defs>
+
+    <!-- Stage 1 -->
+    <rect x="14" y="24" width="196" height="122" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <rect x="14" y="24" width="196" height="26" rx="10" fill="#2563eb"/>
+    <text x="112" y="41" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10.5" font-weight="700" fill="#fff">שלב 1: Python Golden</text>
+    <text x="112" y="70" text-anchor="middle" font-family="Consolas" font-size="9.2" font-weight="700" fill="#1e3a8a">sanity_demo_golden.py</text>
+    <text x="112" y="90" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.5" fill="#1e293b">מייצר 102 פעימות קלט</text>
+    <text x="112" y="106" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.5" fill="#1e293b">(87 אירועים + 15 ticks)</text>
+    <text x="112" y="126" text-anchor="middle" font-family="Consolas" font-size="8.8" fill="#1d4ed8">golden_expected.txt</text>
+
+    <line x1="210" y1="85" x2="238" y2="85" stroke="#334155" stroke-width="2" marker-end="url(#ar)"/>
+
+    <!-- Stage 2 -->
+    <rect x="241" y="24" width="198" height="122" rx="12" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+    <rect x="241" y="24" width="198" height="26" rx="10" fill="#0d9488"/>
+    <text x="340" y="41" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10.5" font-weight="700" fill="#fff">שלב 2: Vitis HLS 2022.2</text>
+    <text x="340" y="70" text-anchor="middle" font-family="Consolas" font-size="9.2" font-weight="700" fill="#115e59">vitis_hls -f run_hls.tcl</text>
+    <text x="340" y="88" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.5" fill="#1e293b">• C-Sim (סימולציית C++)</text>
+    <text x="340" y="104" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.5" fill="#1e293b">• C-Synth (100 MHz, II=1)</text>
+    <text x="340" y="120" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.5" fill="#1e293b">• Export IP (Verilog ZIP)</text>
+    <text x="340" y="137" text-anchor="middle" font-family="Consolas" font-size="8.5" font-weight="700" fill="#0f766e">Est. Fmax: 319.64 MHz</text>
+
+    <line x1="439" y1="85" x2="467" y2="85" stroke="#334155" stroke-width="2" marker-end="url(#ar)"/>
+
+    <!-- Stage 3 -->
+    <rect x="470" y="24" width="196" height="122" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <rect x="470" y="24" width="196" height="26" rx="10" fill="#16a34a"/>
+    <text x="568" y="41" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10.5" font-weight="700" fill="#fff">שלב 3: Verifier עצמאי</text>
+    <text x="568" y="70" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#166534">השוואת פלט גולמי מול Golden</text>
+    <text x="568" y="90" text-anchor="middle" font-family="Consolas" font-size="9" fill="#1e293b">hw_csim_out.txt</text>
+    <text x="568" y="106" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.5" fill="#1e293b">== golden_expected.txt</text>
+    <rect x="498" y="116" width="140" height="22" rx="11" fill="#15803d"/>
+    <text x="568" y="131" text-anchor="middle" font-family="Consolas" font-size="9" font-weight="700" fill="#fff">102/102 EXACT (0 ERR)</text>
+
+    <line x1="666" y1="85" x2="694" y2="85" stroke="#334155" stroke-width="2" marker-end="url(#ar)"/>
+
+    <!-- Stage 4 -->
+    <rect x="697" y="24" width="189" height="122" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+    <rect x="697" y="24" width="189" height="26" rx="10" fill="#7c3aed"/>
+    <text x="791" y="41" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10.5" font-weight="700" fill="#fff">שלב 4: Vivado 2022.2</text>
+    <text x="791" y="70" text-anchor="middle" font-family="Consolas" font-size="9" font-weight="700" fill="#5b21b6">vivado -mode batch</text>
+    <text x="791" y="88" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.3" fill="#1e293b">• טעינת IP Repo</text>
+    <text x="791" y="104" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.3" fill="#1e293b">• בניית Block Design</text>
+    <text x="791" y="120" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.3" fill="#1e293b">• validate_bd_design</text>
+    <rect x="726" y="126" width="130" height="16" rx="8" fill="#6d28d9"/>
+    <text x="791" y="137" text-anchor="middle" font-family="Consolas" font-size="8.5" font-weight="700" fill="#fff">BD VALIDATION PASS</text>
+
+    <!-- Bottom orchestrator bar -->
+    <rect x="14" y="162" width="872" height="30" rx="8" fill="#0f172a"/>
+    <text x="450" y="181" text-anchor="middle" font-family="Consolas, Segoe UI" font-size="9.8" fill="#f8fafc">תזמור מלא בסקריפט אחד:  hw\sanity_demo\scripts\run_all.ps1  (משתמש ב-work\toolchain_paths.json)</text>
+  </svg>
+  <div class="figure-cap">זוהי בדיוק תבנית שלושת התפקידים שהוגדרה ב-<code>.agents/skills/fpga-agent-workflow/SKILL.md</code>: סוכן כתיבת קוד (<code>hw-coder</code>), סוכן הרצת כלים (<code>vivado-runner</code>), וסוכן אימות עצמאי (<code>hw-verifier</code>).</div>
+</div>
+
+<!-- SECTION 2 -->
+<h2>2. מה הבלוק <code>sanity_event_binner</code> עושה בפועל?</h2>
+<p>
+  הבלוק מקבל זרם רציף של מילות 32 ביט על <code>AXI4-Stream</code> (בדיוק בפורמט של <code>Block #1 → Block #2</code>) ומבצע בכל מחזור שעון אחד (<code>II = 1</code>) שתי פעולות אפשריות לפי ביט <code>TUSER[0]</code>:
+</p>
+<ul>
+  <li><strong>כאשר <code>TUSER[0] == 0</code> (אירוע מצלמה רגיל):</strong> מחלץ את הקואורדינטות <code>x = TDATA[10:0]</code> ו-<code>y = TDATA[20:11]</code>, ממפה אותן לתא בגריד 20×11 (<code>gx = min(x&gt;&gt;6, 19)</code>, <code>gy = min(y&gt;&gt;6, 10)</code>), מחשב את מזהה התא <code>cell_id = (gy&lt;&lt;4) + (gy&lt;&lt;2) + gx</code> <strong>בלי אף כפל DSP</strong>, מגדיל את מונה האירועים ב-bin הנוכחי, ופולט את התוצאה.</li>
+  <li><strong>כאשר <code>TUSER[0] == 1</code> (Closing Tick של סגירת 1 ms):</strong> <strong>מתעלם לחלוטין מ-TDATA</strong> (כדי ש-tick לעולם לא ייספר בטעות כאירוע!), פולט מילת סיכום עם תג <code>0xFF</code>, כמות האירועים הכוללת ב-bin שנסגר ומספר ה-bin, מאפס את מונה ה-bin ומקדם את <code>bin_id</code> — גם אם ה-bin היה ריק לגמרי!</li>
+</ul>
+
+<!-- FIGURE 2: BIT LAYOUT INPUT -> KERNEL -> OUTPUT -->
+<div class="figure-box">
+  <div class="figure-title"><span class="figure-tag">איור 2</span> פורמט הקלט והפלט של הבלוק (אירוע רגיל לעומת Closing Tick)</div>
+  <svg viewBox="0 0 900 175" xmlns="http://www.w3.org/2000/svg" dir="ltr">
+    <!-- Row 1: Event beat -->
+    <text x="884" y="22" text-anchor="end" font-family="Segoe UI, Arial" font-size="10.5" font-weight="700" fill="#1e3a8a">מצב א׳ — אירוע רגיל (TUSER=0):</text>
+    <!-- Input word -->
+    <g font-family="Consolas" font-size="8.8" text-anchor="middle">
+      <rect x="16"  y="30" width="90"  height="36" rx="4" fill="#e2e8f0" stroke="#64748b"/><text x="61"  y="46" fill="#475569">unused</text><text x="61"  y="59" font-size="8" fill="#64748b">31:22</text>
+      <rect x="108" y="30" width="38"  height="36" rx="4" fill="#fef3c7" stroke="#d97706"/><text x="127" y="46" fill="#92400e">p</text><text x="127" y="59" font-size="8" fill="#92400e">21</text>
+      <rect x="148" y="30" width="95"  height="36" rx="4" fill="#dbeafe" stroke="#2563eb"/><text x="195" y="46" font-weight="700" fill="#1e3a8a">y (10b)</text><text x="195" y="59" font-size="8" fill="#1d4ed8">20:11</text>
+      <rect x="245" y="30" width="102" height="36" rx="4" fill="#dbeafe" stroke="#2563eb"/><text x="296" y="46" font-weight="700" fill="#1e3a8a">x (11b)</text><text x="296" y="59" font-size="8" fill="#1d4ed8">10:0</text>
+    </g>
+    <!-- Arrow -->
+    <text x="415" y="44" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#0f766e">מיפוי גריד (0 DSP)</text>
+    <line x1="358" y1="50" x2="472" y2="50" stroke="#0f766e" stroke-width="2" marker-end="url(#ar)"/>
+    <!-- Output word -->
+    <g font-family="Consolas" font-size="8.8" text-anchor="middle">
+      <rect x="484" y="30" width="110" height="36" rx="4" fill="#ede9fe" stroke="#7c3aed"/><text x="539" y="46" font-weight="700" fill="#5b21b6">bin_id[7:0]</text><text x="539" y="59" font-size="8" fill="#6d28d9">31:24</text>
+      <rect x="596" y="30" width="166" height="36" rx="4" fill="#ccfbf1" stroke="#0d9488"/><text x="679" y="46" font-weight="700" fill="#115e59">bin_events (16b)</text><text x="679" y="59" font-size="8" fill="#0f766e">23:8 (מונה רץ ב-bin)</text>
+      <rect x="764" y="30" width="120" height="36" rx="4" fill="#dcfce7" stroke="#16a34a"/><text x="824" y="46" font-weight="700" fill="#166534">cell_id (8b)</text><text x="824" y="59" font-size="8" fill="#15803d">7:0 (0..219)</text>
+    </g>
+
+    <!-- Row 2: Closing Tick -->
+    <text x="884" y="106" text-anchor="end" font-family="Segoe UI, Arial" font-size="10.5" font-weight="700" fill="#b91c1c">מצב ב׳ — Closing Tick (TUSER=1):</text>
+    <g font-family="Consolas" font-size="9" text-anchor="middle">
+      <rect x="16"  y="114" width="331" height="36" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-dasharray="4,3"/>
+      <text x="181" y="136" font-weight="700" fill="#991b1b">TDATA[31:0] — מתעלמים ממנו לחלוטין! (Don't Care)</text>
+    </g>
+    <text x="415" y="128" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#b91c1c">סגירת bin ואיפוס</text>
+    <line x1="358" y1="134" x2="472" y2="134" stroke="#b91c1c" stroke-width="2" marker-end="url(#ar)"/>
+    <g font-family="Consolas" font-size="8.8" text-anchor="middle">
+      <rect x="484" y="114" width="110" height="36" rx="4" fill="#dc2626"/><text x="539" y="130" font-weight="700" fill="#fff">0xFF (תג)</text><text x="539" y="143" font-size="8" fill="#fecaca">31:24</text>
+      <rect x="596" y="114" width="166" height="36" rx="4" fill="#fef3c7" stroke="#d97706"/><text x="679" y="130" font-weight="700" fill="#92400e">total_bin_events</text><text x="679" y="143" font-size="8" fill="#b45309">23:8 (סה"כ אירועים)</text>
+      <rect x="764" y="114" width="120" height="36" rx="4" fill="#fee2e2" stroke="#dc2626"/><text x="824" y="130" font-weight="700" fill="#991b1b">closed_bin_id</text><text x="824" y="143" font-size="8" fill="#b91c1c">7:0</text>
+    </g>
+    <text x="450" y="168" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9" fill="#475569">בסיום הריצה, הבלוק כותב גם את הסטטיסטיקות הכוללות (events_seen, ticks_seen) לרגיסטרי AXI-Lite לקריאה ע"י ה-MicroBlaze.</text>
+  </svg>
+</div>
+
+<!-- SECTION 3: CODE SNIPPET -->
+<h2>3. הצצה לקוד ה-Vitis HLS 2022.2 (מה חשוב להבין)</h2>
+<p>
+  קוד ה-C++ נכתב נקי לגמרי עבור <strong>Vitis HLS 2022.2</strong> ב-[<code>hw/sanity_demo/src/sanity_event_binner.cpp</code>]. הנה 3 ה-Pragmas המרכזיים שילוו אותנו גם בבלוק #1 ובבלוק #2:
+</p>
+<div class="code-box"><span class="pr">#pragma HLS INTERFACE axis port=s_axis_in</span>          <span class="cm">// ערוץ AXI4-Stream נכנס (TDATA+TUSER+TLAST)</span>
+<span class="pr">#pragma HLS INTERFACE axis port=m_axis_out</span>         <span class="cm">// ערוץ AXI4-Stream יוצא</span>
+<span class="pr">#pragma HLS INTERFACE s_axilite port=return bundle=control</span> <span class="cm">// בקרת Start/Done/IRQ דרך AXI-Lite</span>
+
+process_loop:
+<span class="kw">for</span> (ap_uint&lt;<span class="num">32</span>&gt; i = <span class="num">0</span>; i &lt; word_count; ++i) {
+<span class="pr">#pragma HLS PIPELINE II=1</span>                           <span class="cm">// קליטת פעימה אחת בכל מחזור שעון (100 Mbeats/s!)</span>
+    ...
+    ap_uint&lt;<span class="num">8</span>&gt; cell_id = ((ap_uint&lt;<span class="num">8</span>&gt;)gy &lt;&lt; <span class="num">4</span>) + ((ap_uint&lt;<span class="num">8</span>&gt;)gy &lt;&lt; <span class="num">2</span>) + (ap_uint&lt;<span class="num">8</span>&gt;)gx; <span class="cm">// gy*20+gx בלי DSP</span>
+}</div>
+
+<!-- SECTION 4: REAL SIMULATION RESULTS -->
+<div class="page-break"></div>
+<h2>4. תוצאות אמת מהסימולציה — 102 פעימות, 15 bins, 0 שגיאות</h2>
+<p>
+  וקטורי הבדיקה תוכננו בכוונה כדי "לנסות לשבור" את הבלוק במקרי קצה אמיתיים: פינות המסך <code>(0,0)</code> ו-<code>(1279,719)</code>, <strong>שלושה bins ריקים ברצף</strong> (Bins 1..3), <strong>Closing Ticks עם TDATA לא-אפסי</strong> (כמו <code>0x00123456</code> ו-<code>0x00367cff</code>), ופרץ צפוף של 40 אירועים באותו תא (Bin 4, תא 110).
+</p>
+
+<!-- FIGURE 3: REAL BAR CHART OF 15 BINS -->
+<div class="figure-box">
+  <div class="figure-title"><span class="figure-tag">איור 3</span> נתונים אמיתיים מתוך <code>hw_csim_out.txt</code>: כמות האירועים שנמדדה בכל אחד מ-15 ה-Bins</div>
+  <svg viewBox="0 0 880 215" xmlns="http://www.w3.org/2000/svg" dir="ltr">
+    <!-- Gridlines -->
+    <g stroke="#e2e8f0" stroke-width="1">
+      <line x1="60" y1="168" x2="855" y2="168"/>
+      <line x1="60" y1="133" x2="855" y2="133"/>
+      <line x1="60" y1="98"  x2="855" y2="98"/>
+      <line x1="60" y1="63"  x2="855" y2="63"/>
+      <line x1="60" y1="28"  x2="855" y2="28"/>
+    </g>
+    <!-- Y labels (scale: 0..40 -> 140px => 3.5px per event) -->
+    <g font-family="Consolas" font-size="9.5" fill="#475569" text-anchor="end">
+      <text x="52" y="172">0</text>
+      <text x="52" y="137">10</text>
+      <text x="52" y="102">20</text>
+      <text x="52" y="67">30</text>
+      <text x="52" y="32">40</text>
+    </g>
+    <line x1="60" y1="22" x2="60" y2="168" stroke="#334155" stroke-width="1.6"/>
+    <line x1="60" y1="168" x2="855" y2="168" stroke="#334155" stroke-width="1.6"/>
+
+    <!-- Highlight empty bins 1..3 -->
+    <rect x="122" y="30" width="152" height="138" rx="6" fill="#fef3c7" opacity="0.55"/>
+    <text x="198" y="48" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#92400e">3 bins ריקים רצופים</text>
+    <text x="198" y="62" text-anchor="middle" font-family="Segoe UI, Arial" font-size="8.5" fill="#b45309">(בדיקת TUSER=1 בלבד)</text>
+
+    <!-- Bars for bins 0..14: counts = [20, 0, 0, 0, 40, 0, 3, 6, 0, 3, 6, 0, 3, 6, 0] -->
+    <!-- x centers: 95 + i*51, bar width=32 -->
+    <g font-family="Consolas" font-size="9" text-anchor="middle">
+      <!-- Bin 0: 20 (h=70, y=98) -->
+      <rect x="79"  y="98"  width="32" height="70" rx="4" fill="#2563eb"/><text x="95"  y="92"  font-weight="700" fill="#1e3a8a">20</text>
+      <!-- Bin 1..3: 0 -->
+      <rect x="130" y="165" width="32" height="3" fill="#d97706"/><text x="146" y="159" fill="#b45309">0</text>
+      <rect x="181" y="165" width="32" height="3" fill="#d97706"/><text x="197" y="159" fill="#b45309">0</text>
+      <rect x="232" y="165" width="32" height="3" fill="#d97706"/><text x="248" y="159" fill="#b45309">0</text>
+      <!-- Bin 4: 40 (h=140, y=28) -->
+      <rect x="283" y="28"  width="32" height="140" rx="4" fill="#0d9488"/><text x="299" y="22" font-weight="700" fill="#0f766e">40 (פרץ)</text>
+      <!-- Bin 5: 0 -->
+      <rect x="334" y="165" width="32" height="3" fill="#94a3b8"/><text x="350" y="159" fill="#64748b">0</text>
+      <!-- Bin 6: 3 (h=10.5, y=157.5) -->
+      <rect x="385" y="157" width="32" height="11" rx="2" fill="#3b82f6"/><text x="401" y="151" fill="#1e40af">3</text>
+      <!-- Bin 7: 6 (h=21, y=147) -->
+      <rect x="436" y="147" width="32" height="21" rx="3" fill="#3b82f6"/><text x="452" y="141" fill="#1e40af">6</text>
+      <!-- Bin 8: 0 -->
+      <rect x="487" y="165" width="32" height="3" fill="#94a3b8"/><text x="503" y="159" fill="#64748b">0</text>
+      <!-- Bin 9: 3 -->
+      <rect x="538" y="157" width="32" height="11" rx="2" fill="#3b82f6"/><text x="554" y="151" fill="#1e40af">3</text>
+      <!-- Bin 10: 6 -->
+      <rect x="589" y="147" width="32" height="21" rx="3" fill="#3b82f6"/><text x="605" y="141" fill="#1e40af">6</text>
+      <!-- Bin 11: 0 -->
+      <rect x="640" y="165" width="32" height="3" fill="#94a3b8"/><text x="656" y="159" fill="#64748b">0</text>
+      <!-- Bin 12: 3 -->
+      <rect x="691" y="157" width="32" height="11" rx="2" fill="#3b82f6"/><text x="707" y="151" fill="#1e40af">3</text>
+      <!-- Bin 13: 6 -->
+      <rect x="742" y="147" width="32" height="21" rx="3" fill="#3b82f6"/><text x="758" y="141" fill="#1e40af">6</text>
+      <!-- Bin 14: 0 (TLAST=1) -->
+      <rect x="793" y="165" width="32" height="3" fill="#dc2626"/><text x="809" y="153" font-size="8.2" font-weight="700" fill="#dc2626">0 (LAST)</text>
+    </g>
+
+    <!-- X Axis labels -->
+    <g font-family="Consolas" font-size="9" fill="#334155" text-anchor="middle">
+      <text x="95"  y="184">B0</text><text x="146" y="184">B1</text><text x="197" y="184">B2</text>
+      <text x="248" y="184">B3</text><text x="299" y="184">B4</text><text x="350" y="184">B5</text>
+      <text x="401" y="184">B6</text><text x="452" y="184">B7</text><text x="503" y="184">B8</text>
+      <text x="554" y="184">B9</text><text x="605" y="184">B10</text><text x="656" y="184">B11</text>
+      <text x="707" y="184">B12</text><text x="758" y="184">B13</text><text x="809" y="184">B14</text>
+    </g>
+    <text x="455" y="204" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.5" fill="#475569">סה"כ: 87 אירועים + 15 Closing Ticks = 102 פעימות | 100% התאמה ל-Python Golden Model</text>
+  </svg>
+</div>
+
+<h3>דוגמאות אמיתיות מתוך השוואת פלט החומרה מול ה-Golden Model</h3>
+<table>
+  <thead>
+    <tr>
+      <th>פעימה</th>
+      <th>קלט (<code>TDATA, U, L</code>)</th>
+      <th>משמעות</th>
+      <th>פלט Golden (Python)</th>
+      <th>פלט HLS C-Sim</th>
+      <th>סטטוס</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>#1</td><td class="nowrap"><code>00200000 0 0</code></td><td>אירוע פינה <code>(x=0, y=0)</code> → תא <code>0</code></td><td class="nowrap"><code>00000100 0 0</code></td><td class="nowrap"><code>00000100 0 0</code></td><td><span class="badge-pass">EXACT</span></td></tr>
+    <tr><td>#4</td><td class="nowrap"><code>00367cff 0 0</code></td><td>אירוע פינה <code>(x=1279, y=719)</code> → תא <code>219 (0xdb)</code></td><td class="nowrap"><code>000004db 0 0</code></td><td class="nowrap"><code>000004db 0 0</code></td><td><span class="badge-pass">EXACT</span></td></tr>
+    <tr><td>#21</td><td class="nowrap"><code>00367cff 1 0</code></td><td><strong>Tick 0</strong> (עם TDATA לא-אפסי!) → סיכום 20 (<code>0x14</code>)</td><td class="nowrap"><code>ff001400 1 0</code></td><td class="nowrap"><code>ff001400 1 0</code></td><td><span class="badge-pass">EXACT</span></td></tr>
+    <tr><td>#22</td><td class="nowrap"><code>00123456 1 0</code></td><td><strong>Tick 1 (Bin ריק!)</strong> → סיכום <code>0</code> אירועים</td><td class="nowrap"><code>ff000001 1 0</code></td><td class="nowrap"><code>ff000001 1 0</code></td><td><span class="badge-pass">EXACT</span></td></tr>
+    <tr><td>#65</td><td class="nowrap"><code>00000000 1 0</code></td><td><strong>Tick 4</strong> → סוף פרץ 40 אירועים (<code>0x28</code>) בתא 110</td><td class="nowrap"><code>ff002804 1 0</code></td><td class="nowrap"><code>ff002804 1 0</code></td><td><span class="badge-pass">EXACT</span></td></tr>
+    <tr><td>#102</td><td class="nowrap"><code>00207009 1 1</code></td><td><strong>Tick 14 (פעימה אחרונה, TLAST=1)</strong></td><td class="nowrap"><code>ff00000e 1 1</code></td><td class="nowrap"><code>ff00000e 1 1</code></td><td><span class="badge-pass">EXACT</span></td></tr>
+  </tbody>
+</table>
+
+<!-- SECTION 5: TIMING, RESOURCES & VIVADO BD -->
+<h2>5. תזמון, משאבים ואינטגרציית Vivado 2022.2 Block Design</h2>
+<p>
+  לאחר ש-<code>Vitis HLS 2022.2</code> ייצא את הבלוק כ-IP Catalog ZIP, סקריפט ה-Tcl של <code>Vivado 2022.2</code> (<code>test_bd.tcl</code>) רץ במצב headless, טען את ה-IP Repo, בנה Block Design, הקצה כתובות ושעון 100 MHz, והריץ <code>validate_bd_design</code> — <strong>ועבר עם 0 שגיאות ו-0 אזהרות קריטיות!</strong>
+</p>
+
+<!-- FIGURE 4: VIVADO BLOCK DESIGN + TIMING BUDGET -->
+<div class="figure-box">
+  <div class="figure-title"><span class="figure-tag">איור 4</span> תרשים ה-Block Design שאומת ב-Vivado 2022.2 (<code>sanity_bd</code>) ותקציב התזמון ב-100 MHz</div>
+  <svg viewBox="0 0 900 250" xmlns="http://www.w3.org/2000/svg" dir="ltr">
+    <!-- Left side: Vivado Block Design Schematic -->
+    <rect x="10" y="10" width="530" height="230" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="275" y="30" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11" font-weight="700" fill="#1e3a8a">Vivado 2022.2 Block Design: sanity_bd (xczu3eg-sbva484-1-e)</text>
+
+    <!-- Central IP Block -->
+    <rect x="178" y="46" width="194" height="174" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.2"/>
+    <rect x="178" y="46" width="194" height="28" rx="6" fill="#1e3a8a"/>
+    <text x="275" y="64" text-anchor="middle" font-family="Consolas" font-size="10" font-weight="700" fill="#fff">sanity_event_binner_0</text>
+    <text x="275" y="88" text-anchor="middle" font-family="Consolas" font-size="8.5" fill="#1e3a8a">bgu.p2027_148:hls:1.0</text>
+    <text x="275" y="211" text-anchor="middle" font-family="Consolas" font-size="8.5" font-weight="700" fill="#15803d">Addr: 0x0000_0000 [64K]</text>
+
+    <!-- Left Ports -->
+    <g font-family="Consolas" font-size="8.6">
+      <rect x="22" y="88"  width="116" height="20" rx="4" fill="#e0e7ff" stroke="#4f46e5"/><text x="80" y="101" text-anchor="middle" fill="#312e81">s_axi_control_0</text>
+      <line x1="138" y1="98" x2="178" y2="98" stroke="#4f46e5" stroke-width="2.4"/>
+      <text x="184" y="101" text-anchor="start" fill="#0f172a">s_axi_control</text>
+
+      <rect x="22" y="118" width="116" height="20" rx="4" fill="#ccfbf1" stroke="#0d9488"/><text x="80" y="131" text-anchor="middle" fill="#115e59">s_axis_in_0</text>
+      <line x1="138" y1="128" x2="178" y2="128" stroke="#0d9488" stroke-width="2.4"/>
+      <text x="184" y="131" text-anchor="start" fill="#0f172a">s_axis_in (32b)</text>
+
+      <rect x="22" y="148" width="116" height="20" rx="4" fill="#fef3c7" stroke="#d97706"/><text x="80" y="161" text-anchor="middle" fill="#92400e">ap_clk_0 (100M)</text>
+      <line x1="138" y1="158" x2="178" y2="158" stroke="#d97706" stroke-width="1.8"/>
+      <text x="184" y="161" text-anchor="start" fill="#0f172a">ap_clk</text>
+
+      <rect x="22" y="176" width="116" height="20" rx="4" fill="#fee2e2" stroke="#dc2626"/><text x="80" y="189" text-anchor="middle" fill="#991b1b">ap_rst_n_0</text>
+      <line x1="138" y1="186" x2="178" y2="186" stroke="#dc2626" stroke-width="1.8"/>
+      <text x="184" y="189" text-anchor="start" fill="#0f172a">ap_rst_n</text>
+    </g>
+
+    <!-- Right Ports -->
+    <g font-family="Consolas" font-size="8.6">
+      <line x1="372" y1="128" x2="412" y2="128" stroke="#0d9488" stroke-width="2.4"/>
+      <rect x="412" y="118" width="114" height="20" rx="4" fill="#ccfbf1" stroke="#0d9488"/><text x="469" y="131" text-anchor="middle" fill="#115e59">m_axis_out_0</text>
+      <text x="366" y="131" text-anchor="end" fill="#0f172a">m_axis_out</text>
+
+      <line x1="372" y1="168" x2="412" y2="168" stroke="#dc2626" stroke-width="1.8"/>
+      <rect x="412" y="158" width="114" height="20" rx="4" fill="#dcfce7" stroke="#16a34a"/><text x="469" y="171" text-anchor="middle" fill="#166534">interrupt_0</text>
+      <text x="366" y="171" text-anchor="end" fill="#0f172a">interrupt</text>
+    </g>
+
+    <!-- Right side: Timing Budget Bar + Resource summary -->
+    <rect x="556" y="10" width="334" height="230" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="723" y="32" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11" font-weight="700" fill="#0f766e">תקציב תזמון (10.00 ns = 100 MHz)</text>
+
+    <!-- Horizontal stacked bar: total width 290px = 10.0 ns (29px/ns) -->
+    <!-- Estimated logic delay: 3.128 ns = 91px -->
+    <!-- Margin (Slack): 4.172 ns = 121px -->
+    <!-- Clock Uncertainty: 2.700 ns = 78px -->
+    <rect x="578" y="50" width="91"  height="34" rx="4" fill="#16a34a"/>
+    <rect x="669" y="50" width="121" height="34" fill="#bbf7d0"/>
+    <rect x="790" y="50" width="78"  height="34" rx="4" fill="#cbd5e1"/>
+    <rect x="578" y="50" width="290" height="34" rx="4" fill="none" stroke="#334155" stroke-width="1.4"/>
+
+    <text x="623" y="71" text-anchor="middle" font-family="Consolas" font-size="9" font-weight="700" fill="#fff">3.128 ns</text>
+    <text x="729" y="71" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9" font-weight="700" fill="#166534">+4.17 ns מרווח!</text>
+    <text x="829" y="71" text-anchor="middle" font-family="Consolas" font-size="8.5" fill="#334155">2.70 ns</text>
+
+    <text x="623" y="99" text-anchor="middle" font-family="Segoe UI, Arial" font-size="8.3" fill="#15803d">עיכוב משוער</text>
+    <text x="729" y="99" text-anchor="middle" font-family="Segoe UI, Arial" font-size="8.3" fill="#166534">יתרת זמן פנויה</text>
+    <text x="829" y="99" text-anchor="middle" font-family="Segoe UI, Arial" font-size="8.3" fill="#475569">Uncertainty</text>
+
+    <!-- Resource summary bars -->
+    <text x="723" y="130" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11" font-weight="700" fill="#1e3a8a">ניצולת משאבים (xczu3eg)</text>
+    <g font-family="Consolas" font-size="9" text-anchor="start">
+      <text x="578" y="152" fill="#334155">LUT:   660 / 70,560  (0.94%)</text>
+      <rect x="578" y="156" width="290" height="8" rx="4" fill="#e2e8f0"/><rect x="578" y="156" width="8" height="8" rx="4" fill="#2563eb"/>
+
+      <text x="578" y="180" fill="#334155">FF:    343 / 141,120 (0.24%)</text>
+      <rect x="578" y="184" width="290" height="8" rx="4" fill="#e2e8f0"/><rect x="578" y="184" width="5" height="8" rx="4" fill="#0d9488"/>
+
+      <text x="578" y="208" fill="#334155">DSP:     0 / 360   |  BRAM: 0 / 432</text>
+      <rect x="578" y="212" width="290" height="8" rx="4" fill="#e2e8f0"/>
+    </g>
+  </svg>
+  <div class="figure-cap">זמן הנתיב הקריטי הוא <code>3.128 ns</code> בלבד (כ-31% מתקציב השעון של 100 MHz), מה שמשאיר מרווח בטיחות אדיר של מעל 3× תדר!</div>
+</div>
+
+<!-- SECTION 6: REPRODUCE & FILES -->
+<h2>6. איך להריץ מחדש בפקודה אחת ומפת הקבצים בריפו</h2>
+<p>
+  כל הקוד, סקריפטי ה-Tcl והדוחות נמצאים ב-GitHub תחת <code>C:\p2027_148</code> (גם אחיה יכול לשכפל ולהריץ בדיוק את אותה הפקודה אצלו):
+</p>
+<div class="code-box"><span class="cm"># הרצה אוטומטית מלאה (גולדן + Vitis HLS 2022.2 + אימות עצמאי + Vivado BD):</span>
+cd C:\p2027_148
+powershell -ExecutionPolicy Bypass -File .\hw\sanity_demo\scripts\run_all.ps1</div>
+
+<table>
+  <thead>
+    <tr><th>קובץ בריפו (<code>C:\p2027_148\</code>)</th><th>תפקידו במערכת</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>scripts/discover_toolchain.ps1</code></td><td>מאתר אוטומטית את כלי Xilinx 2022.2, Git ו-Python ושומר ב-<code>work/toolchain_paths.json</code></td></tr>
+    <tr><td><code>golden/sanity_demo_golden.py</code></td><td>ה-Python Golden Model שמייצר את 102 הפעימות וגם מאמת עצמאית את פלט החומרה</td></tr>
+    <tr><td><code>hw/sanity_demo/src/sanity_event_binner.{h,cpp}</code></td><td>קוד ה-Vitis HLS 2022.2 (AXI-Stream + TUSER + AXI-Lite, <code>II=1</code>, 0 DSP)</td></tr>
+    <tr><td><code>hw/sanity_demo/tb/tb_sanity_event_binner.cpp</code></td><td>Testbench עצמאי ב-C++ להרצת C-Sim וכתיבת פלטים גולמיים לאימות</td></tr>
+    <tr><td><code>hw/sanity_demo/scripts/run_hls.tcl</code></td><td>מריץ C-Sim, C-Synth ב-100 MHz, וייצוא IP Catalog ZIP</td></tr>
+    <tr><td><code>hw/sanity_demo/scripts/test_bd.tcl</code></td><td>מריץ Vivado 2022.2 headless: טוען IP, בונה Block Design ומאמת (<code>validate_bd_design</code>)</td></tr>
+    <tr><td><code>hw/sanity_demo/scripts/run_all.ps1</code></td><td>המתזמר הראשי שמריץ את כל 4 השלבים ברצף בפקודה אחת</td></tr>
+    <tr><td><code>project_docs/specs/SANITY_DEMO_VERIFICATION.md</code></td><td>דוח אימות פורמלי (מוכן להעתקה ל-Google Doc ולדוח המסכם)</td></tr>
+  </tbody>
+</table>
+
+<div class="callout blue">
+  <div class="callout-title">מה הצעד הבא מיד אחרי ה-Sanity Demo?</div>
+  לאחר שננעל עם ד"ר ארז מנור בפגישה את 2 שאלות הממשק של <strong>בלוק #1 (Async-to-Sync DDR Reader)</strong>, נשתמש <strong>בדיוק באותה תשתית אוטומטית</strong> (רק נוסיף ממשק <code>m_axi</code> לקריאה מ-DDR ו-<code>RTL Co-Sim</code>) כדי לבנות ולאמת את בלוק #1 מקצה לקצה עד 0 שגיאות!
+</div>
+
+</body>
+</html>
