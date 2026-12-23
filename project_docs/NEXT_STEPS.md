@@ -1,38 +1,25 @@
-# Current Status & Action Plan (Updated: 2026-12-16)
+# Current Status & Action Plan (Updated: 2026-12-23)
 
 ## Current Status
 - **Done:**
-  - Vivado / Vitis / Vitis HLS 2022.2 verified on lab PC under clean ASCII path `C:\p2027_148` (`scripts/discover_toolchain.ps1` → `work/toolchain_paths.json`).
-  - GitHub repository `elchay1/p2027-148` organized with clean structure (`hw/`, `sw/`, `golden/`, `scripts/`, `project_docs/specs/`) and `.gitignore`/`.gitattributes`.
-  - **Step 1 Complete — Python Golden Model Spec:** Full algorithmic analysis of `aoc-fpga-main/v2` (`hw_ref`, 20×11 LIF Proposer, 7×7×25 `Xr`, 49→32→2 Q8.8 Spiking Rejector, 128-bit output format) + `evt3-fpga-main` documented in [GOLDEN_MODEL_AND_BLOCK1_SPEC.md](specs/GOLDEN_MODEL_AND_BLOCK1_SPEC.md).
-  - **Step 2 Complete — Automated Agent Pipeline Proven (Sanity Demo):** `sanity_event_binner` ran end-to-end via `hw/sanity_demo/scripts/run_all.ps1` (Python Golden → Vitis HLS 2022.2 C-Sim + C-Synth @ 100 MHz, Est. Fmax `319.64 MHz`, `II=1`, 660 LUT / 343 FF / 0 DSP / 0 BRAM → IP Export → Independent Python Bit-Exact Verifier `102/102` beats `0` mismatches → Vivado 2022.2 Block Design `validate_bd_design` PASS). See [SANITY_DEMO_VERIFICATION.md](specs/SANITY_DEMO_VERIFICATION.md).
-- **Blocker Still Open:** `vitis example.zip` from Matan has **0 C/C++ source files** (`snn_verify_mb/.project` links to `/home/matan/Desktop/LiteRT/Vitis/app_sources/...`). Need Matan to send `app_sources/`.
-- **Upcoming Milestone:** Bi-Weekly Meeting with Dr. Erez Manor (~17/12/2026) & Milestone 1 (Architecture & Interface Freeze for Block #1).
+  - Vivado / Vitis / Vitis HLS 2022.2 verified on lab PC under clean ASCII path `C:\p2027_148`.
+  - **Step 1 Complete — Python Golden Model Spec & Illustrated PDF:** [GOLDEN_MODEL_AND_BLOCK1_SPEC.md](specs/GOLDEN_MODEL_AND_BLOCK1_SPEC.md) + [01_Golden_Model_Guide.pdf](guides/01_Golden_Model_Guide.pdf).
+  - **Step 2 Complete — Sanity Demo Automated Loop & Illustrated PDF:** `hw/sanity_demo/` verified `102/102` bit-exact, `319.64 MHz` est. Fmax, Vivado BD PASS — [SANITY_DEMO_VERIFICATION.md](specs/SANITY_DEMO_VERIFICATION.md) + [02_Sanity_Demo_Guide.pdf](guides/02_Sanity_Demo_Guide.pdf).
+  - **Block #1 Complete (`hw/block1_async_to_sync/` — `async_to_sync_ddr_reader`) & Illustrated PDF:**
+    - 64-bit `AXI4-Master` (`m_axi_gmem_in`) reading decoded events from DDR → zero-divider Edge Accumulator → `AXI4-Stream` 32-bit + `TUSER[0]=1` 1 ms closing ticks (including empty bins) + `AXI4-Lite` control/telemetry (`0x00..0x78`).
+    - Verified bit-exact across **6/6 test cases (247/247 beats, 0 mismatches)** in BOTH **C-Sim** AND **Verilog RTL Co-Sim (`xsim`, 2,584 cycles / 25.84 µs)**!
+    - Synthesis (`xczu3eg-sbva484-1-e` @ 100 MHz): **`7.300 ns` (`137 MHz`)**, **5,070 LUT (7.2%)**, **2,639 FF (1.9%)**, **0 DSP**, **0 BRAM**, Vivado 2022.2 BD `validate_bd_design` **PASS**.
+    - See [BLOCK1_VERIFICATION.md](specs/BLOCK1_VERIFICATION.md) + [03_Block1_Async_to_Sync_Guide.pdf](guides/03_Block1_Async_to_Sync_Guide.pdf).
+- **Blocker Still Open:** `vitis example.zip` from Matan is missing `app_sources/`.
 
 ---
 
-## Remaining Actions Before Meeting with Erez (~17/12/2026)
-
-### 1. Review the Algorithmic Spec (100% Conceptual Mastery — Elchay & Ahiya)
-- Read [GOLDEN_MODEL_AND_BLOCK1_SPEC.md](specs/GOLDEN_MODEL_AND_BLOCK1_SPEC.md) carefully so both team members can explain every stage cleanly (Proposer Q_.4 leak/threshold/reset, 12 ms look-ahead buffer, 256/50-bin admission cap, Rejector 49→32→2 Q8.8 subtractive reset, 51-entry Softmax ROM, 128-bit record).
-
-### 2. Sync with Matan & Ahiya
-- **Message Matan:** Request `/home/matan/Desktop/LiteRT/Vitis/app_sources/` (missing from `vitis example.zip`) + confirm Ultra96-V2 vs. `ultra96v1` board part in his Vivado Tcl.
-- **Sync with Ahiya:** Have him clone `https://github.com/elchay1/p2027-148.git` to `C:\p2027_148` and run `hw\sanity_demo\scripts\run_all.ps1` to verify identical reproducibility on his machine, and review Matan's `vivado example.zip` Block Design.
-
-### 3. Update the Shared Google Doc Before the Meeting
-Add a structured section for the Dec 17 meeting containing:
-1. **Progress Summary:**
-   - Clean GitHub repo + Xilinx 2022.2 CLI/Tcl automation environment operational (`C:\p2027_148`).
-   - Full Golden Model specification completed ([GOLDEN_MODEL_AND_BLOCK1_SPEC.md](specs/GOLDEN_MODEL_AND_BLOCK1_SPEC.md)).
-   - End-to-end Antigravity ↔ Vitis HLS / Vivado 2022.2 **Sanity Demo** verified (`102/102` bit-exact, `319.64 MHz` est. Fmax, `II=1`, Vivado BD validated).
-   - Missing `app_sources/` identified in Matan's Vitis archive and requested.
-2. **Three Focused Questions to Lock Block #1 Interface with Erez:**
-   - **DDR input format from CEVA/Matan:** Pre-decoded `(x, y, timestamp_us, p)` structs (e.g., 64-bit packed) OR raw 16-bit EVT3 words?
-   - **Async→Sync signaling:** `TUSER[0]=1` 1 ms closing-tick beats (matching `aoc v2` and our Sanity Demo) OR clock-rate zero-event injection?
-   - **Simulation vs. Physical Board:** Stay in full C-Sim + RTL Co-Sim + Vivado BD validation until Block #1 is closed before deploying to Ultra96-V2?
-
----
-
-## Next Engineering Step (Right After Interface Freeze)
-- **Block #1 (`hw/block1_async_to_sync/`):** Write frozen spec → Python Golden Model → clean Vitis HLS 2022.2 AXI4-Master DDR Reader + Async→Sync IP → C-Sim + C-Synth + RTL Co-Sim + Vivado BD integration (`0` mismatches).
+## Next Steps (Before & After Postponed Meeting with Erez)
+1. **Sync with Matan & Ahiya:**
+   - Request `app_sources/` from Matan + confirm Ultra96-V2 vs. `ultra96v1` board part.
+   - Have Ahiya pull `C:\p2027_148` and run `hw\block1_async_to_sync\scripts\run_all.ps1` + review Block #1 register map (`0x00..0x78`) for MicroBlaze firmware.
+2. **Update Shared Google Doc:**
+   - Summarize Golden Model mastery, Sanity Demo proof, and **Block #1 closed through Verilog RTL Co-Sim + Vivado 2022.2 BD**.
+   - Confirm with Erez if DDR input from CEVA is decoded 64-bit events (direct into Block #1) or raw 16-bit EVT3 (requiring optional Block #0 EVT3 Decoder upstream of Block #1).
+3. **Next Hardware Block — Block #2 (`hw/block2_snn_detector/`):**
+   - Clean Vitis HLS 2022.2 rewrite of the 20×11 LIF-Grid Proposer + 220×25 Spike-History Buffer + 49→32→2 Q8.8 Temporal Spiking Rejector, verified bit-exact against `aoc-fpga-main/v2` frozen test vectors!

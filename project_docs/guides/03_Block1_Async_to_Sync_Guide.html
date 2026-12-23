@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>המדריך המלא לבלוק #1 (Async-to-Sync DDR Reader) — פרויקט p-2027-148</title>
+<style>
+  @page {
+    size: A4;
+    margin: 15mm 14mm 16mm 14mm;
+    @bottom-center {
+      content: "פרויקט גמר BGU p-2027-148 | מדריך בלוק #1 (Async-to-Sync DDR Reader) | עמוד " counter(page) " מתוך " counter(pages);
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 8.5pt;
+      color: #64748b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", "Heebo", Arial, sans-serif;
+    color: #0f172a;
+    background: #ffffff;
+    line-height: 1.58;
+    font-size: 10.3pt;
+    margin: 0;
+    padding: 0;
+  }
+  .hero {
+    background: linear-gradient(135deg, #1e1b4b 0%, #1d4ed8 55%, #0284c7 100%);
+    color: #ffffff;
+    border-radius: 14px;
+    padding: 23px 26px;
+    margin-bottom: 16px;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 3px 11px;
+    border-radius: 999px;
+    font-size: 8.5pt;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .hero h1 { margin: 0 0 6px 0; font-size: 19.5pt; line-height: 1.25; }
+  .hero p { margin: 0; font-size: 10.2pt; color: #e2e8f0; }
+  .hero code {
+    background: rgba(255,255,255,0.2);
+    color: #ffffff;
+    border: 1px solid rgba(255,255,255,0.25);
+  }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 13px;
+    padding-top: 11px;
+    border-top: 1px solid rgba(255,255,255,0.22);
+    font-size: 8.7pt;
+    color: #cbd5e1;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 12px 0 16px 0;
+  }
+  .kpi-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-top: 3px solid #16a34a;
+    border-radius: 10px;
+    padding: 9px 10px;
+    text-align: center;
+  }
+  .kpi-card.blue { border-top-color: #2563eb; }
+  .kpi-card.teal { border-top-color: #0d9488; }
+  .kpi-card.purple { border-top-color: #7c3aed; }
+  .kpi-val {
+    font-size: 13.5pt;
+    font-weight: 800;
+    color: #0f172a;
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+  .kpi-val.pass { color: #15803d; }
+  .kpi-lbl { font-size: 8.2pt; color: #475569; margin-top: 2px; }
+  h2 {
+    font-size: 13.8pt;
+    color: #1e3a8a;
+    border-bottom: 2px solid #dbeafe;
+    padding-bottom: 4px;
+    margin: 20px 0 9px 0;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 11pt;
+    color: #0f766e;
+    margin: 12px 0 5px 0;
+    page-break-after: avoid;
+  }
+  p { margin: 5px 0 9px 0; }
+  ul, ol { margin: 5px 0 9px 0; padding-right: 20px; }
+  li { margin-bottom: 4px; }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    background: #f1f5f9;
+    color: #0f172a;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 9pt;
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+  th code {
+    background: rgba(255,255,255,0.2);
+    color: #ffffff;
+  }
+  .nowrap { white-space: nowrap; }
+  .code-box {
+    background: #0f172a;
+    color: #e2e8f0;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.48;
+    padding: 11px 14px;
+    border-radius: 10px;
+    direction: ltr;
+    text-align: left;
+    white-space: pre;
+    margin: 9px 0;
+    break-inside: avoid;
+  }
+  .code-box .cm { color: #94a3b8; }
+  .code-box .kw { color: #38bdf8; font-weight: bold; }
+  .code-box .pr { color: #c084fc; font-weight: bold; }
+  .code-box .num { color: #fbbf24; }
+  .figure-box {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 11px 13px 9px 13px;
+    margin: 11px 0 14px 0;
+    break-inside: avoid;
+    box-shadow: 0 1px 3px rgba(15,23,42,0.05);
+  }
+  .figure-title {
+    font-size: 9.4pt;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 7px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .figure-tag {
+    background: #dbeafe;
+    color: #1d4ed8;
+    font-size: 8pt;
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
+  .figure-cap {
+    font-size: 8.4pt;
+    color: #475569;
+    margin-top: 6px;
+    border-top: 1px dashed #e2e8f0;
+    padding-top: 5px;
+  }
+  .callout {
+    border-radius: 10px;
+    padding: 10px 13px;
+    margin: 9px 0 12px 0;
+    break-inside: avoid;
+    border-right: 4px solid #2563eb;
+    background: #eff6ff;
+  }
+  .callout.good { border-right-color: #16a34a; background: #ecfdf5; }
+  .callout.amber { border-right-color: #d97706; background: #fffbeb; }
+  .callout-title { font-weight: 700; margin-bottom: 3px; color: #0f172a; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 9px 0 13px 0;
+    font-size: 8.9pt;
+    break-inside: avoid;
+  }
+  th {
+    background: #1e3a8a;
+    color: #ffffff;
+    font-weight: 600;
+    padding: 6px 8px;
+    text-align: right;
+  }
+  td {
+    border-bottom: 1px solid #e2e8f0;
+    padding: 5.5px 8px;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .badge-pass {
+    display: inline-block;
+    background: #dcfce7;
+    color: #166534;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size: 8pt;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 11px;
+    break-inside: avoid;
+  }
+  .card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .qa-item {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    padding: 8px 12px;
+    margin-bottom: 7px;
+    break-inside: avoid;
+  }
+  .qa-q { font-weight: 700; color: #1e3a8a; margin-bottom: 2px; }
+  .qa-a { color: #334155; font-size: 9.3pt; }
+  .page-break { page-break-before: always; }
+  svg { width: 100%; height: auto; display: block; direction: ltr; }
+  svg text { direction: ltr; unicode-bidi: plaintext; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">בלוק חומרה #1 (סגור ומאומת ב-Verilog RTL Co-Sim) — פרויקט BGU p-2027-148</div>
+  <h1>המדריך המלא לבלוק #1: Async-to-Sync DDR Event Reader</h1>
+  <p>הסבר מלא, חזותי וידידותי של תהליך התכנון, האלגוריתם ללא חילוק, קוד ה-Vitis HLS 2022.2, אימות ה-<code>Verilog RTL Co-Sim</code>, אינטגרציית ה-Vivado Block Design ומפת הרגיסטרים ל-MicroBlaze</p>
+  <div class="hero-meta">
+    <span><strong>שם הבלוק:</strong> <code>async_to_sync_ddr_reader</code></span>
+    <span><strong>כלים:</strong> Vitis HLS 2022.2 + Vivado 2022.2 (xsim)</span>
+    <span><strong>רכיב יעד:</strong> xczu3eg-sbva484-1-e @ 100 MHz</span>
+    <span><strong>תאריך אימות:</strong> 23/12/2026</span>
+  </div>
+</div>
+
+<!-- KPIs -->
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-val pass">RTL Co-Sim PASS</div>
+    <div class="kpi-lbl">6/6 מקרים | 247/247 Bit-Exact</div>
+  </div>
+  <div class="kpi-card blue">
+    <div class="kpi-val">7.300 ns (137 MHz)</div>
+    <div class="kpi-lbl">עומד ביעד 100 MHz (10 ns)</div>
+  </div>
+  <div class="kpi-card teal">
+    <div class="kpi-val">0 DSP / 0 BRAM</div>
+    <div class="kpi-lbl">בלי חילוק! (Edge Accumulator)</div>
+  </div>
+  <div class="kpi-card purple">
+    <div class="kpi-val">5,070 LUT (7.2%)</div>
+    <div class="kpi-lbl">כולל AXI4-MM 64b + Vivado BD</div>
+  </div>
+</div>
+
+<!-- SECTION 1 -->
+<h2>1. למה בלוק #1 קיים? ("החוליה החסרה" מהקבצים של דולב)</h2>
+<p>
+  כשמנתחים את שני הריפויים שדולב השאיר (<code>evt3-fpga-main</code> ו-<code>aoc-fpga-main/v2</code>), מגלים פער קריטי שחסר בחומרה:
+</p>
+<ul>
+  <li><strong>מצד אחד (הקלט מה-DDR / ממפענח EVT3):</strong> מגיעים אירועים <strong>אסינכרוניים</strong> ארוזים ב-<strong>64 ביט</strong> (<code>x, y, p, timestamp_us</code>).</li>
+  <li><strong>מצד שני (בלוק #2 — הגלאי <code>aoc v2</code>):</strong> הגלאי אינו מכיל טיימר ואינו קורא <code>timestamp</code>! הוא דורש זרם <code>AXI4-Stream</code> של <strong>32 ביט</strong> עם <code>TUSER[0]=0</code> לכל אירוע <code>{x, y}</code>, ו-<strong>פעימת <code>TUSER[0]=1</code> (Closing Tick) בכל מעבר של 1 ms — כולל במילישניות ריקות</strong> (כדי שנוירוני ה-LIF ידעכו).</li>
+</ul>
+<p>
+  אצל דולב, הקישור הזה נעשה <strong>אופליין ב-Python על ה-CPU</strong>. אצלנו, כי המערכת היא <strong>קופסה סגורה אוטונומית בלי Python</strong>, <strong>בלוק #1</strong> מממש את ההמרה הזו ישירות בחומרה!
+</p>
+
+<!-- FIGURE 1: SYSTEM CONTEXT + 5-STAGE BUILD PROCESS -->
+<div class="figure-box">
+  <div class="figure-title"><span class="figure-tag">איור 1</span> מיקום בלוק #1 במערכת ותהליך הבנייה והאימות האוטומטי (5 שלבים)</div>
+  <svg viewBox="0 0 900 220" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+      </marker>
+    </defs>
+
+    <!-- Top row: System pipeline showing Block 1 role -->
+    <rect x="14" y="10" width="872" height="86" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+    <text x="872" y="27" text-anchor="end" font-family="Segoe UI, Arial" font-size="10" font-weight="700" fill="#1e3a8a">תפקיד בלוק #1 בתוך הפייפליין האוטונומי:</text>
+
+    <rect x="26"  y="36" width="150" height="48" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+    <text x="101" y="56" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10.5" font-weight="700" fill="#0f172a">DDR Memory</text>
+    <text x="101" y="72" text-anchor="middle" font-family="Consolas" font-size="8.8" fill="#334155">64-bit (x,y,p,t_us)</text>
+
+    <line x1="176" y1="60" x2="234" y2="60" stroke="#334155" stroke-width="2.2" marker-end="url(#ar)"/>
+    <text x="205" y="52" text-anchor="middle" font-family="Consolas" font-size="8.2" font-weight="700" fill="#1d4ed8">m_axi 64b</text>
+
+    <rect x="238" y="32" width="248" height="56" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2.4"/>
+    <text x="362" y="54" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11.5" font-weight="800" fill="#1e3a8a">Block #1: async_to_sync_ddr_reader</text>
+    <text x="362" y="72" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.5" fill="#1e40af">קריאת Bursts + זיהוי 1 ms + הזרקת TUSER=1 לריקים</text>
+
+    <line x1="486" y1="60" x2="554" y2="60" stroke="#334155" stroke-width="2.2" marker-end="url(#ar)"/>
+    <text x="520" y="51" text-anchor="middle" font-family="Consolas" font-size="8.2" font-weight="700" fill="#0f766e">AXIS 32b+U</text>
+
+    <rect x="558" y="36" width="166" height="48" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5"/>
+    <text x="641" y="56" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10.5" font-weight="700" fill="#115e59">Block #2: SNN Detector</text>
+    <text x="641" y="72" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9" fill="#0f766e">LIF Proposer + Rejector</text>
+
+    <line x1="724" y1="60" x2="758" y2="60" stroke="#334155" stroke-width="2" marker-end="url(#ar)"/>
+
+    <rect x="762" y="36" width="112" height="48" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="818" y="56" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10" font-weight="700" fill="#166534">128b + IRQ</text>
+    <text x="818" y="72" text-anchor="middle" font-family="Segoe UI, Arial" font-size="8.8" fill="#15803d">חזרה ל-DDR</text>
+
+    <!-- Bottom row: 5 automated build stages -->
+    <text x="872" y="120" text-anchor="end" font-family="Segoe UI, Arial" font-size="10.2" font-weight="700" fill="#0f766e">5 שלבי הבנייה והאימות האוטומטיים שרצו ב-run_all.ps1 (סה"כ 2 דק׳ 37 שניות):</text>
+
+    <g font-family="Segoe UI, Arial" text-anchor="middle">
+      <rect x="14"  y="128" width="156" height="78" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+      <text x="92"  y="148" font-size="9.8" font-weight="700" fill="#1e3a8a">1. Python Golden</text>
+      <text x="92"  y="165" font-size="8.8" fill="#334155">6 מקרי בדיקה מגוונים</text>
+      <text x="92"  y="180" font-family="Consolas" font-size="8.4" fill="#1d4ed8">198 ev → 247 beats</text>
+      <text x="92"  y="196" font-size="8.2" font-weight="700" fill="#15803d">✓ PASS</text>
+
+      <line x1="170" y1="167" x2="191" y2="167" stroke="#334155" stroke-width="1.8" marker-end="url(#ar)"/>
+
+      <rect x="194" y="128" width="156" height="78" rx="9" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.6"/>
+      <text x="272" y="148" font-size="9.8" font-weight="700" fill="#115e59">2. HLS C-Sim + Synth</text>
+      <text x="272" y="165" font-size="8.8" fill="#334155">Vitis HLS 2022.2</text>
+      <text x="272" y="180" font-family="Consolas" font-size="8.4" fill="#0f766e">7.30 ns | 0 DSP</text>
+      <text x="272" y="196" font-size="8.2" font-weight="700" fill="#15803d">✓ PASS</text>
+
+      <line x1="350" y1="167" x2="371" y2="167" stroke="#334155" stroke-width="1.8" marker-end="url(#ar)"/>
+
+      <rect x="374" y="128" width="160" height="78" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+      <text x="454" y="148" font-size="9.8" font-weight="700" fill="#92400e">3. Verilog RTL Co-Sim</text>
+      <text x="454" y="165" font-size="8.8" fill="#334155">סימולציית חומרה xsim</text>
+      <text x="454" y="180" font-family="Consolas" font-size="8.4" fill="#b45309">2,584 cycles (25.8µs)</text>
+      <text x="454" y="196" font-size="8.2" font-weight="700" fill="#15803d">✓ PASS</text>
+
+      <line x1="534" y1="167" x2="555" y2="167" stroke="#334155" stroke-width="1.8" marker-end="url(#ar)"/>
+
+      <rect x="558" y="128" width="154" height="78" rx="9" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+      <text x="635" y="148" font-size="9.8" font-weight="700" fill="#166534">4. Verifier עצמאי</text>
+      <text x="635" y="165" font-size="8.8" fill="#334155">C-Sim + Co-Sim dumps</text>
+      <text x="635" y="180" font-family="Consolas" font-size="8.4" fill="#15803d">247/247 (0 err)</text>
+      <text x="635" y="196" font-size="8.2" font-weight="700" fill="#15803d">✓ BIT-EXACT</text>
+
+      <line x1="712" y1="167" x2="733" y2="167" stroke="#334155" stroke-width="1.8" marker-end="url(#ar)"/>
+
+      <rect x="736" y="128" width="150" height="78" rx="9" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+      <text x="811" y="148" font-size="9.8" font-weight="700" fill="#5b21b6">5. Vivado 2022.2 BD</text>
+      <text x="811" y="165" font-size="8.8" fill="#334155">הוספת IP + כתובות</text>
+      <text x="811" y="180" font-family="Consolas" font-size="8.4" fill="#6d28d9">validate_bd_design</text>
+      <text x="811" y="196" font-size="8.2" font-weight="700" fill="#15803d">✓ 0 ERRORS</text>
+    </g>
+  </svg>
+  <div class="figure-cap"><strong>יתרון המודולריות:</strong> אם ב-CEVA ישבו ב-DDR אירועים מפוענחים — בלוק #1 מתחבר ישירות ל-DDR; ואם יגיע EVT3 גולמי 16-bit — פשוט מוסיפים לפניו מפענח EVT3 בלי לשנות שורה אחת בבלוק #1 או בבלוק #2!</div>
+</div>
+
+<!-- SECTION 2 -->
+<h2>2. איך הבלוק עובד מבפנים? (אלגוריתם ה-Edge Accumulator — בלי חילוק!)</h2>
+<p>
+  דרך תמימה לממש המרת זמן ל-bins של <code>1000 µs</code> היא לחשב בכל אירוע <code>bin = (t - origin) / 1000</code>. הבעיה בחומרה: <strong>חילוק שלם של 40 ביט עולה המון LUTs, DSPs ועשרות מחזורי שעון!</strong>
+</p>
+<p>
+  במקום חילוק, בנינו אלגוריתם חומרה נקי ומהיר במיוחד — <strong>Edge Accumulator</strong>:
+</p>
+<ol>
+  <li>באירוע הראשון (<code>i == 0</code>), הבלוק תופס את <code>origin_us = t_0[31:0]</code> ומאתחל את הגבול הבא: <code>next_bin_edge = t_0 + 1000</code>.</li>
+  <li><strong>המסלול המהיר (99% מהאירועים — בתוך אותו bin):</strong> משווים השוואה יחידה <code>t &lt; next_bin_edge</code> — אם נכון, פולטים מיד את האירוע ב-<code>AXI4-Stream</code> (<code>TUSER=0</code>) וממשיכים!</li>
+  <li><strong>חציית גבול 1 ms (כולל פערים ריקים!):</strong> כל עוד <code>t &gt;= next_bin_edge</code>, לולאה פנימית בפייפליין (<code>II=1</code>) פולטת <code>Closing Tick (TUSER=1)</code>, מקדמת <code>next_bin_edge += 1000</code>, וסופרת אם ה-bin שנסגר היה ריק (<code>empty_bins_emitted++</code>).</li>
+  <li><strong>סגירה בסוף ההקלטה:</strong> סוגרים את ה-bin הפעיל האחרון, ואם הוגדר <code>min_bins</code> גדול יותר (למשל להקלטה ריקה של 0 אירועים), משלימים Closing Ticks ריקים ומסמנים <code>TLAST=1</code> בפעימה האחרונה!</li>
+</ol>
+
+<!-- FIGURE 2: BIT LAYOUT 64-BIT DDR -> 32-BIT AXIS -->
+<div class="figure-box">
+  <div class="figure-title"><span class="figure-tag">איור 2</span> פירוק מילת DDR של 64 ביט (קלט) ואריזתה ל-AXI4-Stream של 32 ביט (פלט ל-AOC v2)</div>
+  <svg viewBox="0 0 900 182" xmlns="http://www.w3.org/2000/svg">
+    <!-- Input 64-bit DDR Word -->
+    <text x="884" y="20" text-anchor="end" font-family="Segoe UI, Arial" font-size="10.2" font-weight="700" fill="#1e3a8a">קלט מ-DDR (m_axi_gmem_in, 64-bit — תואם פלט evt3-fpga-main):</text>
+    <g font-family="Consolas" font-size="9" text-anchor="middle">
+      <rect x="16"  y="28" width="52"  height="38" rx="4" fill="#e2e8f0" stroke="#64748b"/><text x="42"  y="44" fill="#475569">0</text><text x="42"  y="58" font-size="8" fill="#64748b">63</text>
+      <rect x="70"  y="28" width="420" height="38" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/><text x="280" y="44" font-weight="700" fill="#92400e">timestamp_us (40-bit unsigned µs)</text><text x="280" y="58" font-size="8.2" fill="#b45309">bits 62:23 (עמיד לגלישת 32-bit!)</text>
+      <rect x="492" y="28" width="56"  height="38" rx="4" fill="#fee2e2" stroke="#dc2626"/><text x="520" y="44" fill="#991b1b">p</text><text x="520" y="58" font-size="8" fill="#b91c1c">bit 22</text>
+      <rect x="550" y="28" width="164" height="38" rx="4" fill="#dbeafe" stroke="#2563eb"/><text x="632" y="44" font-weight="700" fill="#1e3a8a">y (11-bit, clipped 719)</text><text x="632" y="58" font-size="8.2" fill="#1d4ed8">bits 21:11</text>
+      <rect x="716" y="28" width="168" height="38" rx="4" fill="#dbeafe" stroke="#2563eb"/><text x="800" y="44" font-weight="700" fill="#1e3a8a">x (11-bit, clipped 1279)</text><text x="800" y="58" font-size="8.2" fill="#1d4ed8">bits 10:0</text>
+    </g>
+
+    <!-- Down arrows -->
+    <line x1="280" y1="66" x2="280" y2="98" stroke="#d97706" stroke-width="2" marker-end="url(#ar)"/>
+    <rect x="172" y="72" width="216" height="16" rx="4" fill="#ffffff"/>
+    <text x="280" y="83" text-anchor="middle" font-family="Segoe UI, Arial" font-size="8.6" font-weight="700" fill="#92400e">השוואה מול next_bin_edge (0 DSP)</text>
+
+    <line x1="715" y1="66" x2="715" y2="98" stroke="#2563eb" stroke-width="2" marker-end="url(#ar)"/>
+    <rect x="615" y="72" width="200" height="16" rx="4" fill="#ffffff"/>
+    <text x="715" y="83" text-anchor="middle" font-family="Segoe UI, Arial" font-size="8.6" font-weight="700" fill="#1e3a8a">חיתוך גבולות וזריקת קוטביות p</text>
+
+    <!-- Output 32-bit AXIS Word (2 flavors side by side) -->
+    <rect x="16"  y="102" width="420" height="68" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+    <text x="226" y="121" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10" font-weight="700" fill="#991b1b">פלט Closing Tick (כאשר t &gt;= next_bin_edge או סוף)</text>
+    <text x="226" y="140" text-anchor="middle" font-family="Consolas" font-size="9.2" fill="#7f1d1d">TDATA = 0x00000000 | TUSER[0] = 1 | TLAST = 0/1</text>
+    <text x="226" y="158" text-anchor="middle" font-family="Segoe UI, Arial" font-size="8.6" fill="#991b1b">מפעיל דעיכה ואינטגרציה ב-LIF של בלוק #2 (כולל ב-bins ריקים)</text>
+
+    <rect x="454" y="102" width="430" height="68" rx="9" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.6"/>
+    <text x="669" y="121" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10" font-weight="700" fill="#115e59">פלט אירוע מפוענח (מייד לאחר שסגרנו את כל הגבולות)</text>
+    <text x="669" y="140" text-anchor="middle" font-family="Consolas" font-size="9.2" fill="#134e4a">TDATA = [0(11b) | y(10b) | x(11b)] | TUSER[0] = 0</text>
+    <text x="669" y="158" text-anchor="middle" font-family="Segoe UI, Arial" font-size="8.6" fill="#0f766e">זהה 100% לחוזה הקלט של aoc-fpga-main/v2!</text>
+  </svg>
+</div>
+
+<div class="callout amber">
+  <div class="callout-title">3 הגנות הנדסיות שהכנסנו לבלוק #1 (נבדקו ב-RTL Co-Sim!):</div>
+  <ol style="margin-bottom:0">
+    <li><strong>הגנת חותמת זמן לא-מונוטונית (<code>status_flags bit 0</code>):</strong> אם בטעות אירוע מגיע עם <code>t &lt; last_t</code>, הבלוק מהדק אותו ל-<code>last_t</code> (שלא יתקע את מונה ה-bins) ומדליק דגל אזהרה ל-MicroBlaze.</li>
+    <li><strong>הגנת גבולות חיישן (<code>status_flags bit 2</code>):</strong> אם <code>x &gt; 1279</code> או <code>y &gt; 719</code>, הקואורדינטה נחתכת בבטחה ל-<code>1279</code> / <code>719</code> כדי לא לשבש את גריד ה-20×11.</li>
+    <li><strong>עמידות לגלישת 32-bit ב-timestamp:</strong> המונה הפנימי הוא <strong>40-bit</strong> (עד ~12.7 ימים רצופים במיקרו-שניות!), כך שחציית <code>2^32 µs</code> (~71 דקות) עוברת חלק לגמרי (נבדק במקרה <code>timestamp_40bit_wrap</code>!).</li>
+  </ol>
+</div>
+
+<!-- SECTION 3: LIVE EXAMPLE + VERIFICATION SUITE -->
+<div class="page-break"></div>
+<h2>3. המחשה חיה מתוך מקרה בדיקה #1 וטבלת תוצאות RTL Co-Sim</h2>
+<p>
+  כדי לראות בעיניים איך בלוק #1 עובד על מידע אמיתי, הנה הדמיה של מקרה הבדיקה <code>gaps_and_boundaries</code> מתוך סוויטת ה-6 מקרים שרצה ב-<strong>Verilog RTL Co-Sim</strong>:
+</p>
+
+<!-- FIGURE 3: CASE 1 WALKTHROUGH -->
+<div class="figure-box">
+  <div class="figure-title"><span class="figure-tag">איור 3</span> דוגמה חיה מתוך <code>gaps_and_boundaries</code>: 8 אירועים ב-DDR הופכים ל-20 פעימות (כולל 8 bins ריקים!)</div>
+  <svg viewBox="0 0 900 185" xmlns="http://www.w3.org/2000/svg">
+    <!-- Timeline axis: Bins 0..11 (12 bins, width 70px each starting at x=28) -->
+    <g font-family="Consolas" font-size="8.5" text-anchor="middle">
+      <!-- Bin 0: 3 events -->
+      <rect x="28"  y="26" width="66" height="66" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+      <text x="61"  y="43" font-weight="700" fill="#1e3a8a">Bin 0</text>
+      <text x="61"  y="59" fill="#1d4ed8">3 אירועים</text>
+      <text x="61"  y="75" font-size="7.5" fill="#475569">10.0–10.9ms</text>
+      <text x="61"  y="108" font-weight="700" fill="#dc2626">T0</text>
+
+      <!-- Bins 1..3: EMPTY -->
+      <rect x="98"  y="26" width="206" height="66" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4,3"/>
+      <text x="201" y="46" font-family="Segoe UI, Arial" font-size="10" font-weight="700" fill="#92400e">Bins 1, 2, 3 — פער ריק (3 ms)</text>
+      <text x="201" y="64" font-family="Segoe UI, Arial" font-size="8.8" fill="#b45309">אין אירועים ב-DDR — הבלוק מזריק 3 Ticks!</text>
+      <text x="201" y="80" font-size="8" fill="#92400e">11,000 .. 13,999 µs</text>
+      <text x="131" y="108" font-weight="700" fill="#d97706">T1(E)</text>
+      <text x="201" y="108" font-weight="700" fill="#d97706">T2(E)</text>
+      <text x="271" y="108" font-weight="700" fill="#d97706">T3(E)</text>
+
+      <!-- Bin 4: 2 events -->
+      <rect x="308" y="26" width="66" height="66" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+      <text x="341" y="43" font-weight="700" fill="#1e3a8a">Bin 4</text>
+      <text x="341" y="59" fill="#1d4ed8">2 אירועים</text>
+      <text x="341" y="75" font-size="7.5" fill="#475569">14.0–14.5ms</text>
+      <text x="341" y="108" font-weight="700" fill="#dc2626">T4</text>
+
+      <!-- Bins 5..9: EMPTY (5 ms) -->
+      <rect x="378" y="26" width="338" height="66" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4,3"/>
+      <text x="547" y="46" font-family="Segoe UI, Arial" font-size="10" font-weight="700" fill="#92400e">Bins 5, 6, 7, 8, 9 — פער ריק (5 ms)</text>
+      <text x="547" y="64" font-family="Segoe UI, Arial" font-size="8.8" fill="#b45309">הלולאה emit_ticks_loop (II=1) מזריקה 5 Closing Ticks ברצף!</text>
+      <text x="547" y="80" font-size="8" fill="#92400e">15,000 .. 19,999 µs</text>
+      <text x="411" y="108" font-weight="700" fill="#d97706">T5(E)</text>
+      <text x="479" y="108" font-weight="700" fill="#d97706">T6(E)</text>
+      <text x="547" y="108" font-weight="700" fill="#d97706">T7(E)</text>
+      <text x="615" y="108" font-weight="700" fill="#d97706">T8(E)</text>
+      <text x="683" y="108" font-weight="700" fill="#d97706">T9(E)</text>
+
+      <!-- Bin 10: 2 events -->
+      <rect x="720" y="26" width="74" height="66" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+      <text x="757" y="43" font-weight="700" fill="#1e3a8a">Bin 10</text>
+      <text x="757" y="59" fill="#1d4ed8">2 אירועים</text>
+      <text x="757" y="75" font-size="7.5" fill="#475569">20.1–20.999</text>
+      <text x="757" y="108" font-weight="700" fill="#dc2626">T10</text>
+
+      <!-- Bin 11: 1 event on exact edge 21,000 -> TLAST=1 -->
+      <rect x="798" y="26" width="76" height="66" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+      <text x="836" y="43" font-weight="700" fill="#166534">Bin 11</text>
+      <text x="836" y="59" fill="#15803d">אירוע בגבול!</text>
+      <text x="836" y="75" font-size="7.5" fill="#166534">t=21,000µs</text>
+      <text x="836" y="108" font-weight="700" fill="#15803d">T11 (LAST)</text>
+    </g>
+
+    <!-- Bottom summary bar -->
+    <rect x="28" y="128" width="846" height="44" rx="8" fill="#0f172a"/>
+    <text x="451" y="147" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.8" font-weight="700" fill="#f8fafc">תוצאת הסימולציה האמיתית (זהה ב-Python Golden, ב-C-Sim וב-Verilog RTL Co-Sim):</text>
+    <text x="451" y="164" text-anchor="middle" font-family="Consolas" font-size="9.2" fill="#38bdf8">origin_us = 10000 | beats_emitted = 20 (8 ev + 12 ticks) | bins_closed = 12 | empty_bins = 8 | flags = 0x0</text>
+  </svg>
+</div>
+
+<h3>סיכום תוצאות כל 6 מקרי הקצה — C-Sim + Verilog RTL Co-Sim</h3>
+<table>
+  <thead>
+    <tr>
+      <th>מקרה בדיקה</th>
+      <th>מה נבדק?</th>
+      <th>אירועי DDR</th>
+      <th>פעימות AXIS</th>
+      <th>Bins (ריקים)</th>
+      <th>Flags</th>
+      <th>C-Sim</th>
+      <th>RTL Co-Sim</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td class="nowrap"><code>gaps_and_boundaries</code></td><td>פינות + פער 3ms ו-5ms + גבול מדויק</td><td>8</td><td>20</td><td>12 (8)</td><td><code>0x0</code></td><td><span class="badge-pass">PASS</span></td><td><span class="badge-pass">PASS</span></td></tr>
+    <tr><td class="nowrap"><code>burst_and_trailing_bins</code></td><td>פרץ 64 אירועים + השלמת <code>min_bins=3</code></td><td>64</td><td>67</td><td>3 (2)</td><td><code>0x0</code></td><td><span class="badge-pass">PASS</span></td><td><span class="badge-pass">PASS</span></td></tr>
+    <tr><td class="nowrap"><code>empty_recording</code></td><td>הקלטה ריקה (0 אירועים) + <code>min_bins=10</code></td><td>0</td><td>10</td><td>10 (10)</td><td><code>0x2</code></td><td><span class="badge-pass">PASS</span></td><td><span class="badge-pass">PASS</span></td></tr>
+    <tr><td class="nowrap"><code>non_monotonic_and_clip</code></td><td>קפיצת זמן אחורה + חיתוך <code>x&gt;1279, y&gt;719</code></td><td>4</td><td>8</td><td>4 (1)</td><td><code>0x5</code></td><td><span class="badge-pass">PASS</span></td><td><span class="badge-pass">PASS</span></td></tr>
+    <tr><td class="nowrap"><code>timestamp_40bit_wrap</code></td><td>חציית גבול 32-bit (<code>0xFFFFF800→0x100000800</code>)</td><td>2</td><td>7</td><td>5 (3)</td><td><code>0x0</code></td><td><span class="badge-pass">PASS</span></td><td><span class="badge-pass">PASS</span></td></tr>
+    <tr><td class="nowrap"><code>dense_multibin_stress</code></td><td>120 אירועים על 15 bins צפופים וריקים</td><td>120</td><td>135</td><td>15 (6)</td><td><code>0x0</code></td><td><span class="badge-pass">PASS</span></td><td><span class="badge-pass">PASS</span></td></tr>
+    <tr style="font-weight:700; background:#ecfdf5"><td>סה"כ</td><td>סימולציית <code>xsim</code>: 2,584 מחזורי שעון (25.84 µs)</td><td>198</td><td>247</td><td>49 (30)</td><td>—</td><td><span class="badge-pass">247/247</span></td><td><span class="badge-pass">247/247</span></td></tr>
+  </tbody>
+</table>
+
+<!-- SECTION 4: VIVADO BD + RESOURCES -->
+<h2>4. תרשים ה-Vivado 2022.2 Block Design, משאבים ותזמון</h2>
+<p>
+  בלוק #1 יוצא כחבילת IP מלאה (<code>bgu.p2027_148:hls:async_to_sync_ddr_reader:1.0</code>), הוטמע אוטומטית ב-<strong>Vivado 2022.2 Block Design</strong> (<code>block1_bd</code>), חובר לשעון 100 MHz ולמרחבי הכתובות של <code>AXI-Lite</code> ו-<code>AXI4-Master</code>, ועבר <code>validate_bd_design</code> עם <strong>0 שגיאות</strong>!
+</p>
+
+<!-- FIGURE 4: VIVADO BD + TIMING & RESOURCES -->
+<div class="figure-box">
+  <div class="figure-title"><span class="figure-tag">איור 4</span> תרשים <code>block1_bd</code> שאומת ב-Vivado 2022.2 + פירוט משאבים ותזמון (100 MHz)</div>
+  <svg viewBox="0 0 900 245" xmlns="http://www.w3.org/2000/svg">
+    <!-- Left panel: Vivado BD -->
+    <rect x="10" y="10" width="536" height="225" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="278" y="30" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11" font-weight="700" fill="#1e3a8a">Vivado 2022.2 Block Design: block1_bd (xczu3eg-sbva484-1-e)</text>
+
+    <!-- Central IP -->
+    <rect x="176" y="46" width="204" height="172" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.2"/>
+    <rect x="176" y="46" width="204" height="28" rx="6" fill="#1e3a8a"/>
+    <text x="278" y="64" text-anchor="middle" font-family="Consolas" font-size="10.2" font-weight="700" fill="#fff">async_to_sync_0</text>
+    <text x="278" y="88" text-anchor="middle" font-family="Consolas" font-size="8.2" fill="#1e3a8a">bgu.p2027_148:hls:1.0</text>
+    <text x="278" y="208" text-anchor="middle" font-family="Consolas" font-size="8.2" font-weight="700" fill="#15803d">Ctrl: 0x0000_0000 [64K]</text>
+
+    <!-- Left pins -->
+    <g font-family="Consolas" font-size="8.4">
+      <rect x="22" y="96"  width="114" height="20" rx="4" fill="#e0e7ff" stroke="#4f46e5"/><text x="79" y="109" text-anchor="middle" fill="#312e81">s_axi_control_0</text>
+      <line x1="136" y1="106" x2="176" y2="106" stroke="#4f46e5" stroke-width="2.4"/>
+      <text x="182" y="109" text-anchor="start" fill="#0f172a">s_axi_control</text>
+
+      <rect x="22" y="132" width="114" height="20" rx="4" fill="#fef3c7" stroke="#d97706"/><text x="79" y="145" text-anchor="middle" fill="#92400e">ap_clk_0 (100M)</text>
+      <line x1="136" y1="142" x2="176" y2="142" stroke="#d97706" stroke-width="1.8"/>
+      <text x="182" y="145" text-anchor="start" fill="#0f172a">ap_clk</text>
+
+      <rect x="22" y="168" width="114" height="20" rx="4" fill="#fee2e2" stroke="#dc2626"/><text x="79" y="181" text-anchor="middle" fill="#991b1b">ap_rst_n_0</text>
+      <line x1="136" y1="178" x2="176" y2="178" stroke="#dc2626" stroke-width="1.8"/>
+      <text x="182" y="181" text-anchor="start" fill="#0f172a">ap_rst_n</text>
+    </g>
+
+    <!-- Right pins -->
+    <g font-family="Consolas" font-size="8.4">
+      <line x1="380" y1="106" x2="418" y2="106" stroke="#2563eb" stroke-width="2.6"/>
+      <rect x="418" y="96"  width="116" height="20" rx="4" fill="#dbeafe" stroke="#2563eb"/><text x="476" y="109" text-anchor="middle" fill="#1e3a8a">m_axi_gmem_in_0</text>
+      <text x="374" y="109" text-anchor="end" fill="#0f172a">m_axi_gmem_in</text>
+
+      <line x1="380" y1="142" x2="418" y2="142" stroke="#0d9488" stroke-width="2.6"/>
+      <rect x="418" y="132" width="116" height="20" rx="4" fill="#ccfbf1" stroke="#0d9488"/><text x="476" y="145" text-anchor="middle" fill="#115e59">m_axis_out_0</text>
+      <text x="374" y="145" text-anchor="end" fill="#0f172a">m_axis_out</text>
+
+      <line x1="380" y1="178" x2="418" y2="178" stroke="#16a34a" stroke-width="1.8"/>
+      <rect x="418" y="168" width="116" height="20" rx="4" fill="#dcfce7" stroke="#16a34a"/><text x="476" y="181" text-anchor="middle" fill="#166534">interrupt_0</text>
+      <text x="374" y="181" text-anchor="end" fill="#0f172a">interrupt</text>
+    </g>
+
+    <!-- Right panel: Timing & Resources -->
+    <rect x="560" y="10" width="330" height="225" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="725" y="31" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10.8" font-weight="700" fill="#0f766e">תקציב תזמון (10.00 ns = 100 MHz)</text>
+
+    <!-- Stacked timing bar: 286px = 10 ns -> 7.30ns = 209px, 2.70ns = 77px -->
+    <rect x="582" y="46" width="209" height="32" rx="4" fill="#16a34a"/>
+    <rect x="791" y="46" width="77"  height="32" rx="4" fill="#cbd5e1"/>
+    <rect x="582" y="46" width="286" height="32" rx="4" fill="none" stroke="#334155" stroke-width="1.4"/>
+    <text x="686" y="66" text-anchor="middle" font-family="Consolas" font-size="9.2" font-weight="700" fill="#fff">7.300 ns (Est. 137 MHz)</text>
+    <text x="829" y="66" text-anchor="middle" font-family="Consolas" font-size="8.4" fill="#334155">2.70 ns</text>
+    <text x="686" y="92" text-anchor="middle" font-family="Segoe UI, Arial" font-size="8.2" fill="#15803d">עומד מלא ב-100 MHz (כולל AXI4-MM!)</text>
+    <text x="829" y="92" text-anchor="middle" font-family="Segoe UI, Arial" font-size="8.2" fill="#475569">Uncertainty</text>
+
+    <text x="725" y="122" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10.8" font-weight="700" fill="#1e3a8a">ניצולת משאבים (xczu3eg-sbva484-1-e)</text>
+    <g font-family="Consolas" font-size="8.8" text-anchor="start">
+      <text x="582" y="143" fill="#334155">LUT:  5,070 / 70,560  (7.18%)</text>
+      <rect x="582" y="148" width="286" height="8" rx="4" fill="#e2e8f0"/><rect x="582" y="148" width="21" height="8" rx="4" fill="#2563eb"/>
+
+      <text x="582" y="172" fill="#334155">FF:   2,639 / 141,120 (1.87%)</text>
+      <rect x="582" y="177" width="286" height="8" rx="4" fill="#e2e8f0"/><rect x="582" y="177" width="7"  height="8" rx="4" fill="#0d9488"/>
+
+      <text x="582" y="201" fill="#15803d" font-weight="700">DSP: 0 / 360 (0%) | BRAM: 0 / 432 (0%)</text>
+      <rect x="582" y="206" width="286" height="8" rx="4" fill="#dcfce7"/>
+    </g>
+  </svg>
+  <div class="figure-cap">רוב ה-LUTs (2,281 מתוך 5,070) הם של בקר ה-<code>AXI4-Master 64-bit</code> (<code>gmem_in_m_axi_U</code>) שמאפשר קריאת Bursts ישירות מה-DDR בלי תלות ב-AXI DMA חיצוני!</div>
+</div>
+
+<!-- SECTION 5: REGISTER MAP & REPRODUCIBILITY -->
+<h2>5. מפת הרגיסטרים (AXI4-Lite) עבור קושחת ה-MicroBlaze</h2>
+<p>
+  כך ה-<code>MicroBlaze</code> מפעיל את בלוק #1 אוטונומית עם עליית המתח (הכתובות נלקחו ישירות מקובץ הדרייבר ש-Vitis HLS 2022.2 ייצר: <code>xasync_to_sync_ddr_reader_hw.h</code>):
+</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Offset</th>
+      <th>שם רגיסטר</th>
+      <th>כיוון</th>
+      <th>תפקידו בזמן ריצה (MicroBlaze Bare-Metal)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><code>0x00</code></td><td><code>AP_CTRL</code></td><td>R/W</td><td><code>bit 0 = ap_start</code> (התחל), <code>bit 1 = ap_done</code>, <code>bit 2 = ap_idle</code></td></tr>
+    <tr><td><code>0x04–0x0C</code></td><td><code>GIE / IER / ISR</code></td><td>R/W</td><td>אפשור וקריאת פסיקת סיום (<code>interrupt</code>) ל-MicroBlaze</td></tr>
+    <tr><td><code>0x10–0x14</code></td><td><code>ddr_events[63:0]</code></td><td>W</td><td>כתובת פיזית של תחילת באפר האירועים ב-DDR</td></tr>
+    <tr><td><code>0x1C</code></td><td><code>event_count</code></td><td>W</td><td>כמות אירועי 64-bit לקריאה מה-DDR</td></tr>
+    <tr><td><code>0x24</code></td><td><code>bin_period_us</code></td><td>W</td><td>אורך bin במיקרו-שניות (ברירת מחדל: <code>1000</code> = 1 ms)</td></tr>
+    <tr><td><code>0x2C</code></td><td><code>min_bins</code></td><td>W</td><td>מינימום bins לסגירה (שימושי להשלמת זנב או להקלטה ריקה)</td></tr>
+    <tr><td><code>0x34</code></td><td><code>origin_us_out</code></td><td>R</td><td>חותמת הזמן של האירוע הראשון — מועברת ישירות אל <code>origin_us</code> של בלוק #2!</td></tr>
+    <tr><td><code>0x44</code></td><td><code>beats_emitted</code></td><td>R</td><td>סה"כ פעימות AXI-Stream שיצאו (אירועים + Ticks) → <code>word_count</code> של בלוק #2</td></tr>
+    <tr><td><code>0x54</code></td><td><code>bins_closed</code></td><td>R</td><td>כמות ה-bins שנסגרו</td></tr>
+    <tr><td><code>0x64</code></td><td><code>empty_bins_emitted</code></td><td>R</td><td>כמות ה-bins הריקים שבהם הוזרק Closing Tick</td></tr>
+    <tr><td><code>0x74</code></td><td><code>status_flags</code></td><td>R</td><td><code>bit0</code>: זמן לא-מונוטוני | <code>bit1</code>: קלט ריק | <code>bit2</code>: חיתוך קואורדינטה</td></tr>
+  </tbody>
+</table>
+
+<h2>6. מפת הקבצים ואיך להריץ מחדש בפקודה אחת</h2>
+<div class="code-box"><span class="cm"># הרצת כל 5 השלבים (Golden + HLS C-Sim + C-Synth + Verilog RTL Co-Sim + Vivado BD):</span>
+cd C:\p2027_148
+powershell -ExecutionPolicy Bypass -File .\hw\block1_async_to_sync\scripts\run_all.ps1</div>
+
+<div class="two-col">
+  <div class="card">
+    <h3 style="margin-top:0">קבצי קוד וסקריפטים שנוספו לריפו</h3>
+    <ul style="font-size:8.9pt; margin-bottom:0">
+      <li><code>golden/block1_async_to_sync_golden.py</code> — מודל Python + מאמת 6 מקרים</li>
+      <li><code>hw/block1_async_to_sync/src/async_to_sync_ddr_reader.{h,cpp}</code> — קוד HLS 2022.2</li>
+      <li><code>hw/block1_async_to_sync/tb/tb_async_to_sync.cpp</code> — Testbench ל-C-Sim ול-Co-Sim</li>
+      <li><code>hw/block1_async_to_sync/scripts/run_hls.tcl</code> — C-Sim + C-Synth + Co-Sim + Export IP</li>
+      <li><code>hw/block1_async_to_sync/scripts/test_bd.tcl</code> — אינטגרציית Vivado 2022.2 BD</li>
+      <li><code>project_docs/specs/BLOCK1_VERIFICATION.md</code> — דוח אימות פורמלי</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">צ'ק-ליסט מהיר לשאלות של ארז על בלוק #1</h3>
+    <div class="qa-item" style="margin-bottom:6px; padding:6px 9px">
+      <div class="qa-q" style="font-size:9pt">למה אין DSP ואין חילוק בבלוק?</div>
+      <div class="qa-a" style="font-size:8.6pt">במקום לחלק <code>(t-origin)/1000</code>, שומרים מצביע גבול <code>next_bin_edge</code> ומוסיפים לו 1000 בכל מעבר bin — רק חיבור והשוואה!</div>
+    </div>
+    <div class="qa-item" style="margin-bottom:0; padding:6px 9px">
+      <div class="qa-q" style="font-size:9pt">מה ההבדל בין C-Sim ל-RTL Co-Sim שעשינו?</div>
+      <div class="qa-a" style="font-size:8.6pt">ב-C-Sim בודקים את לוגיקת ה-C++. ב-<strong>RTL Co-Sim</strong> מריצים ב-<code>xsim</code> את קוד ה-<strong>Verilog האמיתי שנוצר</strong>, כולל תזמוני <code>AXI4-MM</code> ו-<code>AXI4-Stream</code>, ומשווים ביט-לביט מול Python!</div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
