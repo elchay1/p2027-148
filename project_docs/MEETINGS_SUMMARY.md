@@ -1,6 +1,6 @@
 # Meeting Recordings Summary — Dr. Erez Manor (p-2027-148)
 
-> Extracted directly from the three recorded meetings in the workspace. Do not re-process the `.mp4` files unless verifying a specific timestamp.
+> Extracted directly from the four recorded meetings in the workspace. Do not re-process the `.mp4` files unless verifying a specific timestamp.
 
 ---
 
@@ -57,3 +57,32 @@
     - **Final Report:** Must document the entire agent architecture and workflow—not just "the block works".
     - **Reviewer Agent:** Never blindly copy-paste AI output (*"אוסף של קשקושים"*); always use a dedicated **Reviewer Agent** to audit reports and code.
   - **Next Meeting:** Scheduled in 2 weeks (~17/12/2026).
+
+---
+
+## Meeting 4 — Physical Ultra96 Verification Gate, NEMO Demo Shift & MCP (`Video Project 3.mp4`, 2026-12-24, ~25 min)
+- **Context:** Postponed bi-weekly check-in; students presented a Vivado 2022.2 Block Design built via Antigravity containing Matan's MicroBlaze + DMA + Timer + SmartConnect + EVT3 Decoder + FIFO + Async-to-Sync + FIFO + Zynq PS.
+- **1. MAJOR NEMO Consortium Platform Shift → Ultra96-V2 Demonstrator with Jupyter/PYNQ Wrapper:**
+  - The Technion downstream ANN chip is delayed until **August**, while the NEMO consortium ends in **September**.
+  - Erez proposed running the final consortium demonstrator **directly on the students' Avnet Ultra96-V2 board**:
+    - Connect PC to Ultra96 via **Ethernet** and run **Jupyter (PYNQ)** on the Zynq PS (ARM).
+    - Jupyter loads real **Elbit binary event recordings (`.raw`, via Ronel)** into **DDR** (supports cyclic/chunked streaming: *"שלח לי עוד מגה, שלח לי עוד מגה"*).
+    - The autonomous PL hardware (MicroBlaze + accelerators) processes the DDR data and writes detection results back to DDR.
+    - Jupyter reads results back and presents an **interactive demo UI**: select recording → play → render event video with bounding-box/tracking overlays and class labels (fixed-wing / quadcopter / noise), synchronized to hardware latency.
+  - **Action Item:** Contact **Ronel** regarding viewing/converting Elbit's `.raw` binary recordings into playable event video.
+- **2. HARD STOP-GATE — Physical On-Board Verification Before Block #2 (SNN/LIF):**
+  - Erez praised the agent-driven Vivado BD automation, but set a strict stop-gate (repeated twice):
+    - ***"עד שאתם לא מסיימים וריפיקציה, אתם לא ממשיכים לבלוק הבא."***
+    - Do **NOT** move on to the SNN/LIF accelerator block until the current front-end chain (EVT3 Decoder + Async-to-Sync) is verified end-to-end **on the physical Ultra96-V2 (`EVB`)**.
+  - **Required On-Board Verification Flow:**
+    1. Connect the output FIFO of the current pipeline to an **AXI DMA S2MM** channel that writes processed outputs **back into DDR** (at a separate buffer offset).
+    2. Load a **real Elbit `.raw` binary recording** into DDR from PS/Jupyter (explicitly **NOT** random/uninitialized DDR memory).
+    3. Run the chain on the **physical Ultra96-V2 board**.
+    4. Provide a **human-inspectable Jupyter Notebook** (in addition to agent terminal runs) that loads the input, triggers the hardware, reads back DDR output, compares **bit-exact** against the expected Golden output, and **measures real hardware Latency & Throughput** (processing time per frame/window & effective event rate; Erez estimated ~1M sync events @ 100 MHz ≈ 10 ms/frame — check against Avi's requirements).
+- **3. Architecture & Verification Tracker in GitHub:**
+  - Maintain a clear top-level **block diagram / status map** in GitHub showing all pipeline blocks, which ones are done vs. pending, and a **"Verification Stamp" ("חותמת וריפיקציה")** specifying which tests (C-Sim, Co-Sim, physical Ultra96 board) each block passed.
+- **4. AI Engineering Directives (New Requirements for Final Report):**
+  - **MCP (Model Context Protocol):** Erez specifically recommended exploring **MCP servers** as the emerging standard for linking AI agents directly to EDA/engineering tools (beyond raw CLI scripts).
+  - **Agent Metrics:** Track and document **token consumption, runtime, and agent workflow efficiency** — not only whether the hardware works.
+  - **Agent Architecture:** Erez agreed a single orchestrator agent managing specialized roles works well, provided students retain 100% conceptual understanding and clear documentation.
+- **Next Meeting:** In 2 weeks (~07/01/2027).
