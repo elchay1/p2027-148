@@ -1,0 +1,213 @@
+
+
+================================================================
+== Vitis HLS Report for 'evt3_decoder'
+================================================================
+* Date:           Wed Dec 16 17:30:38 2026
+
+* Version:        2022.2 (Build 3670227 on Oct 13 2022)
+* Project:        prj_evt3_decoder
+* Solution:       sol_ultra96v2 (Vivado IP Flow Target)
+* Product family: zynquplus
+* Target device:  xczu3eg-sbva484-1-e
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+----------+----------+------------+
+    |  Clock |  Target  | Estimated| Uncertainty|
+    +--------+----------+----------+------------+
+    |ap_clk  |  10.00 ns|  2.957 ns|     2.70 ns|
+    +--------+----------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+-----------+-----------+-----+------+---------+
+    |  Latency (cycles) |   Latency (absolute)  |  Interval  | Pipeline|
+    |   min   |   max   |    min    |    max    | min |  max |   Type  |
+    +---------+---------+-----------+-----------+-----+------+---------+
+    |        6|     4101|  60.000 ns|  41.010 us|    7|  4102|       no|
+    +---------+---------+-----------+-----------+-----+------+---------+
+
+    + Detail: 
+        * Instance: 
+        +-------------------------------------------+--------------------------------+---------+---------+-----------+-----------+-----+------+---------+
+        |                                           |                                |  Latency (cycles) |   Latency (absolute)  |  Interval  | Pipeline|
+        |                  Instance                 |             Module             |   min   |   max   |    min    |    max    | min |  max |   Type  |
+        +-------------------------------------------+--------------------------------+---------+---------+-----------+-----------+-----+------+---------+
+        |grp_evt3_decoder_Pipeline_main_fsm_fu_283  |evt3_decoder_Pipeline_main_fsm  |        3|     4098|  30.000 ns|  40.980 us|    3|  4098|       no|
+        +-------------------------------------------+--------------------------------+---------+---------+-----------+-----------+-----+------+---------+
+
+        * Loop: 
+        N/A
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+-----+--------+-------+-----+
+|       Name      | BRAM_18K| DSP |   FF   |  LUT  | URAM|
++-----------------+---------+-----+--------+-------+-----+
+|DSP              |        -|    -|       -|      -|    -|
+|Expression       |        -|    -|       0|     45|    -|
+|FIFO             |        -|    -|       -|      -|    -|
+|Instance         |        0|    -|     683|   1614|    0|
+|Memory           |        -|    -|       -|      -|    -|
+|Multiplexer      |        -|    -|       -|    197|    -|
+|Register         |        -|    -|     340|      -|    -|
++-----------------+---------+-----+--------+-------+-----+
+|Total            |        0|    0|    1023|   1856|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Available        |      432|  360|  141120|  70560|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Utilization (%)  |        0|    0|      ~0|      2|    0|
++-----------------+---------+-----+--------+-------+-----+
+
++ Detail: 
+    * Instance: 
+    +-------------------------------------------+--------------------------------+---------+----+-----+------+-----+
+    |                  Instance                 |             Module             | BRAM_18K| DSP|  FF |  LUT | URAM|
+    +-------------------------------------------+--------------------------------+---------+----+-----+------+-----+
+    |control_s_axi_U                            |control_s_axi                   |        0|   0|  264|   424|    0|
+    |grp_evt3_decoder_Pipeline_main_fsm_fu_283  |evt3_decoder_Pipeline_main_fsm  |        0|   0|  419|  1190|    0|
+    +-------------------------------------------+--------------------------------+---------+----+-----+------+-----+
+    |Total                                      |                                |        0|   0|  683|  1614|    0|
+    +-------------------------------------------+--------------------------------+---------+----+-----+------+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +----------------------------------------------------------------+----------+----+---+----+------------+------------+
+    |                          Variable Name                         | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +----------------------------------------------------------------+----------+----+---+----+------------+------------+
+    |grp_evt3_decoder_Pipeline_main_fsm_fu_283_m_axis_events_TREADY  |       and|   0|  0|   2|           1|           1|
+    |icmp_ln401_fu_522_p2                                            |      icmp|   0|  0|  20|          32|           1|
+    |state_18_fu_458_p3                                              |    select|   0|  0|   4|           1|           4|
+    |state_20_fu_474_p3                                              |    select|   0|  0|   4|           1|           4|
+    |state_23_fu_482_p3                                              |    select|   0|  0|   4|           1|           4|
+    |state_9_fu_466_p3                                               |    select|   0|  0|   4|           1|           4|
+    |status_1_fu_536_p3                                              |    select|   0|  0|   2|           1|           2|
+    |status_2_fu_556_p3                                              |    select|   0|  0|   3|           1|           3|
+    |xor_ln258_fu_490_p2                                             |       xor|   0|  0|   2|           1|           2|
+    +----------------------------------------------------------------+----------+----+---+----+------------+------------+
+    |Total                                                           |          |   0|  0|  45|          40|          25|
+    +----------------------------------------------------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +---------------------------------------+----+-----------+-----+-----------+
+    |                  Name                 | LUT| Input Size| Bits| Total Bits|
+    +---------------------------------------+----+-----------+-----+-----------+
+    |ap_NS_fsm                              |  26|          5|    1|          5|
+    |current_pol_V                          |   9|          2|    1|          2|
+    |current_pol_V_loc_0_reg_223            |   9|          2|    1|          2|
+    |current_t_raw_V                        |   9|          2|   40|         80|
+    |current_t_raw_V_loc_0_reg_235          |   9|          2|   40|         80|
+    |current_x_base_V                       |   9|          2|   11|         22|
+    |current_x_base_V_loc_0_reg_211         |   9|          2|   11|         22|
+    |current_y_V                            |   9|          2|   11|         22|
+    |current_y_V_loc_0_reg_199              |   9|          2|   11|         22|
+    |last_time_high_V                       |   9|          2|   12|         24|
+    |last_time_high_valid                   |   9|          2|    1|          2|
+    |s_axis_words_TREADY_int_regslice       |   9|          2|    1|          2|
+    |time_high_V                            |   9|          2|   12|         24|
+    |time_high_wrap_offset_V                |   9|          2|   40|         80|
+    |time_high_wrap_offset_V_loc_0_reg_247  |   9|          2|   40|         80|
+    |time_low_V                             |   9|          2|   12|         24|
+    |timestamp_shift_base_V                 |   9|          2|   40|         80|
+    |timestamp_shift_base_V_loc_0_reg_259   |   9|          2|   40|         80|
+    |timestamp_shift_valid                  |   9|          2|    1|          2|
+    |timestamp_shift_valid_loc_0_reg_271    |   9|          2|    1|          2|
+    +---------------------------------------+----+-----------+-----+-----------+
+    |Total                                  | 197|         43|  327|        657|
+    +---------------------------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +--------------------------------------------------------+----+----+-----+-----------+
+    |                          Name                          | FF | LUT| Bits| Const Bits|
+    +--------------------------------------------------------+----+----+-----+-----------+
+    |ap_CS_fsm                                               |   4|   0|    4|          0|
+    |current_pol_V                                           |   1|   0|    1|          0|
+    |current_pol_V_loc_0_reg_223                             |   1|   0|    1|          0|
+    |current_t_raw_V                                         |  40|   0|   40|          0|
+    |current_t_raw_V_loc_0_reg_235                           |  40|   0|   40|          0|
+    |current_x_base_V                                        |  11|   0|   11|          0|
+    |current_x_base_V_loc_0_reg_211                          |  11|   0|   11|          0|
+    |current_y_V                                             |  11|   0|   11|          0|
+    |current_y_V_loc_0_reg_199                               |  11|   0|   11|          0|
+    |emit_end_pkt_reg_608                                    |   1|   0|    1|          0|
+    |grp_evt3_decoder_Pipeline_main_fsm_fu_283_ap_start_reg  |   1|   0|    1|          0|
+    |last_time_high_V                                        |  12|   0|   12|          0|
+    |last_time_high_valid                                    |   1|   0|    1|          0|
+    |state_18_reg_652                                        |   2|   0|    3|          1|
+    |state_20_reg_662                                        |   2|   0|    3|          1|
+    |state_23_reg_667                                        |   3|   0|    3|          0|
+    |state_9_reg_657                                         |   1|   0|    3|          2|
+    |time_high_V                                             |  12|   0|   12|          0|
+    |time_high_wrap_offset_V                                 |  40|   0|   40|          0|
+    |time_high_wrap_offset_V_loc_0_reg_247                   |  40|   0|   40|          0|
+    |time_low_V                                              |  12|   0|   12|          0|
+    |timestamp_shift_base_V                                  |  40|   0|   40|          0|
+    |timestamp_shift_base_V_loc_0_reg_259                    |  40|   0|   40|          0|
+    |timestamp_shift_valid                                   |   1|   0|    1|          0|
+    |timestamp_shift_valid_loc_0_reg_271                     |   1|   0|    1|          0|
+    |xor_ln258_reg_672                                       |   1|   0|    1|          0|
+    +--------------------------------------------------------+----+----+-----+-----------+
+    |Total                                                   | 340|   0|  344|          4|
+    +--------------------------------------------------------+----+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++-----------------------+-----+-----+------------+------------------------+--------------+
+|       RTL Ports       | Dir | Bits|  Protocol  |      Source Object     |    C Type    |
++-----------------------+-----+-----+------------+------------------------+--------------+
+|s_axi_control_AWVALID  |   in|    1|       s_axi|                 control|       pointer|
+|s_axi_control_AWREADY  |  out|    1|       s_axi|                 control|       pointer|
+|s_axi_control_AWADDR   |   in|    7|       s_axi|                 control|       pointer|
+|s_axi_control_WVALID   |   in|    1|       s_axi|                 control|       pointer|
+|s_axi_control_WREADY   |  out|    1|       s_axi|                 control|       pointer|
+|s_axi_control_WDATA    |   in|   32|       s_axi|                 control|       pointer|
+|s_axi_control_WSTRB    |   in|    4|       s_axi|                 control|       pointer|
+|s_axi_control_ARVALID  |   in|    1|       s_axi|                 control|       pointer|
+|s_axi_control_ARREADY  |  out|    1|       s_axi|                 control|       pointer|
+|s_axi_control_ARADDR   |   in|    7|       s_axi|                 control|       pointer|
+|s_axi_control_RVALID   |  out|    1|       s_axi|                 control|       pointer|
+|s_axi_control_RREADY   |   in|    1|       s_axi|                 control|       pointer|
+|s_axi_control_RDATA    |  out|   32|       s_axi|                 control|       pointer|
+|s_axi_control_RRESP    |  out|    2|       s_axi|                 control|       pointer|
+|s_axi_control_BVALID   |  out|    1|       s_axi|                 control|       pointer|
+|s_axi_control_BREADY   |   in|    1|       s_axi|                 control|       pointer|
+|s_axi_control_BRESP    |  out|    2|       s_axi|                 control|       pointer|
+|ap_clk                 |   in|    1|  ap_ctrl_hs|            evt3_decoder|  return value|
+|ap_rst_n               |   in|    1|  ap_ctrl_hs|            evt3_decoder|  return value|
+|interrupt              |  out|    1|  ap_ctrl_hs|            evt3_decoder|  return value|
+|s_axis_words_TDATA     |   in|   16|        axis|   s_axis_words_V_data_V|       pointer|
+|s_axis_words_TVALID    |   in|    1|        axis|   s_axis_words_V_last_V|       pointer|
+|s_axis_words_TREADY    |  out|    1|        axis|   s_axis_words_V_last_V|       pointer|
+|s_axis_words_TLAST     |   in|    1|        axis|   s_axis_words_V_last_V|       pointer|
+|s_axis_words_TKEEP     |   in|    2|        axis|   s_axis_words_V_keep_V|       pointer|
+|s_axis_words_TSTRB     |   in|    2|        axis|   s_axis_words_V_strb_V|       pointer|
+|m_axis_events_TDATA    |  out|   64|        axis|  m_axis_events_V_data_V|       pointer|
+|m_axis_events_TVALID   |  out|    1|        axis|  m_axis_events_V_last_V|       pointer|
+|m_axis_events_TREADY   |   in|    1|        axis|  m_axis_events_V_last_V|       pointer|
+|m_axis_events_TLAST    |  out|    1|        axis|  m_axis_events_V_last_V|       pointer|
+|m_axis_events_TKEEP    |  out|    8|        axis|  m_axis_events_V_keep_V|       pointer|
+|m_axis_events_TSTRB    |  out|    8|        axis|  m_axis_events_V_strb_V|       pointer|
+|m_axis_events_TUSER    |  out|    1|        axis|  m_axis_events_V_user_V|       pointer|
++-----------------------+-----+-----+------------+------------------------+--------------+
+

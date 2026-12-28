@@ -1,0 +1,130 @@
+{
+  "source_raw_file": "C:\\Users\\codac\\Desktop\\פורייקט הנדסי שווה ביותר\\Tagged_data\\raw_files\\raw\\camera0_250120_093243.raw",
+  "source_npy_file": "C:\\Users\\codac\\Desktop\\פורייקט הנדסי שווה ביותר\\Tagged_data\\npy_bboxes\\npy_bboxes\\camera0_250120_093243.npy",
+  "raw_file_size_bytes": 6084101,
+  "header_size_bytes": 289,
+  "header_lines": [
+    "% camera_integrator_name Prophesee",
+    "% date 2025-01-20 09:32:43",
+    "% evt 3.0",
+    "% format EVT3;height=720;width=1280",
+    "% geometry 1280x720",
+    "% plugin_integrator_name Prophesee",
+    "% plugin_name hal_plugin_prophesee",
+    "% sensor_generation 4.2",
+    "% sensor_name IMX636",
+    "% serial_number 00050725",
+    "% system_ID 49",
+    "% end"
+  ],
+  "total_words16_in_file": 3041906,
+  "slice_words16": 60000,
+  "slice_bytes": 120000,
+  "slice_percentage_of_file": 1.972,
+  "opcode_histogram": {
+    "0x0_EVT_ADDR_Y": 2338,
+    "0x2_EVT_ADDR_X": 2339,
+    "0x6_EVT_TIME_LOW": 4612,
+    "0x7_UNKNOWN": 4826,
+    "0x8_EVT_TIME_HIGH": 30167,
+    "0xE_OTHERS": 6066,
+    "0xF_CONTINUED": 9652
+  },
+  "gt_total_bboxes_in_file": 365,
+  "gt_time_range_us": [
+    50000,
+    23950000
+  ],
+  "gt_bboxes_preview_first_10": [
+    {
+      "ts_us": 50000,
+      "x": 916.760498046875,
+      "y": 360.1181945800781,
+      "w": 10.989999771118164,
+      "h": 5.207256317138672,
+      "class_id": 0,
+      "class_name": "drone"
+    },
+    {
+      "ts_us": 100000,
+      "x": 925.9093017578125,
+      "y": 358.25128173828125,
+      "w": 9.931245803833008,
+      "h": 4.567835807800293,
+      "class_id": 0,
+      "class_name": "drone"
+    },
+    {
+      "ts_us": 150000,
+      "x": 933.9486083984375,
+      "y": 356.3843688964844,
+      "w": 9.359613418579102,
+      "h": 5.389061450958252,
+      "class_id": 0,
+      "class_name": "drone"
+    },
+    {
+      "ts_us": 200000,
+      "x": 940.003173828125,
+      "y": 354.1025695800781,
+      "w": 11.187612533569336,
+      "h": 6.365636825561523,
+      "class_id": 0,
+      "class_name": "drone"
+    },
+    {
+      "ts_us": 250000,
+      "x": 945.1898803710938,
+      "y": 351.8207702636719,
+      "w": 12.846294403076172,
+      "h": 6.425875186920166,
+      "class_id": 0,
+      "class_name": "drone"
+    },
+    {
+      "ts_us": 300000,
+      "x": 953.4873046875,
+      "y": 349.9538269042969,
+      "w": 12.846294403076172,
+      "h": 6.425875186920166,
+      "class_id": 0,
+      "class_name": "drone"
+    },
+    {
+      "ts_us": 350000,
+      "x": 963.2228393554688,
+      "y": 347.6720275878906,
+      "w": 11.823095321655273,
+      "h": 5.429386615753174,
+      "class_id": 0,
+      "class_name": "drone"
+    },
+    {
+      "ts_us": 400000,
+      "x": 969.4459228515625,
+      "y": 344.9753723144531,
+      "w": 11.823095321655273,
+      "h": 5.429386615753174,
+      "class_id": 0,
+      "class_name": "drone"
+    },
+    {
+      "ts_us": 450000,
+      "x": 976.3131713867188,
+      "y": 341.86383056640625,
+      "w": 12.838396072387695,
+      "h": 6.422896385192871,
+      "class_id": 0,
+      "class_name": "drone"
+    },
+    {
+      "ts_us": 500000,
+      "x": 985.6155395507812,
+      "y": 339.7894592285156,
+      "w": 11.62602424621582,
+      "h": 6.035005569458008,
+      "class_id": 0,
+      "class_name": "drone"
+    }
+  ]
+}
