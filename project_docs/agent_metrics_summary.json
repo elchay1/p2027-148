@@ -1,0 +1,232 @@
+{
+  "generated_at": "2026-12-29T13:52:44",
+  "primary_conversation_id": "f35d41c7-972c-4be1-8c0d-3e723c513a56",
+  "subagent_count": 7,
+  "totals": {
+    "user_prompts": 94,
+    "planner_turns_all_agents": 418,
+    "tool_calls_all_agents": 621,
+    "active_minutes_main": 498.3,
+    "active_hours_main": 8.3,
+    "input_tokens_total": 95179115,
+    "cache_read_tokens_total": 86671862,
+    "uncached_input_tokens_total": 8507253,
+    "cache_hit_rate_pct": 91.1,
+    "output_tokens_total": 605144
+  },
+  "models_main": {
+    "gemini-4-neon-medium": 348,
+    "gemini-4-hydrogen-medium": 1,
+    "gemini-helium-medium": 1
+  },
+  "top_tools": [
+    [
+      "run_command",
+      186
+    ],
+    [
+      "read_file",
+      134
+    ],
+    [
+      "update_focus",
+      95
+    ],
+    [
+      "write_file",
+      88
+    ],
+    [
+      "update_steps",
+      55
+    ],
+    [
+      "edit_file",
+      27
+    ],
+    [
+      "send_message",
+      11
+    ],
+    [
+      "manage_task",
+      9
+    ],
+    [
+      "invoke_subagent",
+      7
+    ],
+    [
+      "list_plugin_accounts",
+      4
+    ],
+    [
+      "define_subagent",
+      4
+    ],
+    [
+      "search_web",
+      1
+    ]
+  ],
+  "by_date_main": {
+    "2026-12-15": {
+      "user_turns": 25,
+      "planner_turns": 84,
+      "input_tokens": 1141545,
+      "cache_read_tokens": 14340205,
+      "output_tokens": 109629,
+      "tool_calls": 140,
+      "active_minutes": 127.5
+    },
+    "2026-12-16": {
+      "user_turns": 14,
+      "planner_turns": 60,
+      "input_tokens": 1166199,
+      "cache_read_tokens": 22716375,
+      "output_tokens": 104158,
+      "tool_calls": 96,
+      "active_minutes": 84.4
+    },
+    "2026-12-18": {
+      "user_turns": 0,
+      "planner_turns": 1,
+      "input_tokens": 499224,
+      "cache_read_tokens": 0,
+      "output_tokens": 77,
+      "tool_calls": 0,
+      "active_minutes": 0.0
+    },
+    "2026-12-23": {
+      "user_turns": 7,
+      "planner_turns": 39,
+      "input_tokens": 844633,
+      "cache_read_tokens": 3997397,
+      "output_tokens": 82922,
+      "tool_calls": 81,
+      "active_minutes": 25.8
+    },
+    "2026-12-24": {
+      "user_turns": 11,
+      "planner_turns": 31,
+      "input_tokens": 805056,
+      "cache_read_tokens": 6630262,
+      "output_tokens": 49212,
+      "tool_calls": 37,
+      "active_minutes": 44.5
+    },
+    "2026-12-27": {
+      "user_turns": 2,
+      "planner_turns": 16,
+      "input_tokens": 975131,
+      "cache_read_tokens": 4830280,
+      "output_tokens": 10609,
+      "tool_calls": 32,
+      "active_minutes": 8.4
+    },
+    "2026-12-28": {
+      "user_turns": 16,
+      "planner_turns": 34,
+      "input_tokens": 1382474,
+      "cache_read_tokens": 13984522,
+      "output_tokens": 31436,
+      "tool_calls": 42,
+      "active_minutes": 64.1
+    },
+    "2026-12-29": {
+      "user_turns": 19,
+      "planner_turns": 85,
+      "input_tokens": 1342620,
+      "cache_read_tokens": 18898856,
+      "output_tokens": 109544,
+      "tool_calls": 112,
+      "active_minutes": 143.6
+    }
+  },
+  "subagents": [
+    {
+      "conv_id": "a1d61885-3695-4413-9c72-4a9aa37b6c38",
+      "planner_turns": 10,
+      "tool_calls": 10,
+      "active_minutes": 2.2,
+      "input_tokens": 57294,
+      "cache_read_tokens": 138644,
+      "output_tokens": 17914
+    },
+    {
+      "conv_id": "87c6e6a9-aaf7-40fa-83ac-3c4125937781",
+      "planner_turns": 11,
+      "tool_calls": 13,
+      "active_minutes": 3.2,
+      "input_tokens": 60269,
+      "cache_read_tokens": 273742,
+      "output_tokens": 27998
+    },
+    {
+      "conv_id": "0fe90fec-f980-4025-b5dc-3cb9d6be4485",
+      "planner_turns": 17,
+      "tool_calls": 16,
+      "active_minutes": 5.5,
+      "input_tokens": 93785,
+      "cache_read_tokens": 276894,
+      "output_tokens": 9574
+    },
+    {
+      "conv_id": "0ded3ab9-5f3b-4b71-aa07-e214458c98ca",
+      "planner_turns": 12,
+      "tool_calls": 15,
+      "active_minutes": 2.3,
+      "input_tokens": 48386,
+      "cache_read_tokens": 255563,
+      "output_tokens": 12504
+    },
+    {
+      "conv_id": "7f11e31d-6aac-44fe-852b-62fe6de37325",
+      "planner_turns": 7,
+      "tool_calls": 7,
+      "active_minutes": 2.3,
+      "input_tokens": 36583,
+      "cache_read_tokens": 113541,
+      "output_tokens": 19269
+    },
+    {
+      "conv_id": "0d0abcfc-92cd-4d56-8b9e-0d92386bb9b4",
+      "planner_turns": 10,
+      "tool_calls": 17,
+      "active_minutes": 2.4,
+      "input_tokens": 48239,
+      "cache_read_tokens": 215581,
+      "output_tokens": 19971
+    },
+    {
+      "conv_id": "4fc4e54a-83c9-4887-952d-c6aabbefe4d6",
+      "planner_turns": 1,
+      "tool_calls": 3,
+      "active_minutes": 0.1,
+      "input_tokens": 5815,
+      "cache_read_tokens": 0,
+      "output_tokens": 327
+    }
+  ],
+  "mcp_servers": {
+    "vivado-vitis": [
+      "job_cancel",
+      "job_list",
+      "job_log",
+      "job_status",
+      "vitis_build",
+      "vitis_create_app",
+      "vitis_hls_run",
+      "vitis_run_xsct",
+      "vitis_workspace_info",
+      "vitis_xsdb",
+      "vivado_build",
+      "vivado_project_info",
+      "vivado_read_reports",
+      "vivado_run_tcl",
+      "vivado_simulate",
+      "vivado_xsim_standalone",
+      "xilinx_info"
+    ]
+  }
+}

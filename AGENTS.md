@@ -54,4 +54,5 @@ description: Core context, architectural rules, and workflow guidelines for BGU 
 ## 5. Detailed Reference Docs in This Repo
 - Read `project_docs/MEETINGS_SUMMARY.md` for full faithful summaries and quotes from all 4 recorded meetings with Erez (do NOT re-transcribe the `.mp4` videos unless specifically asked).
 - Read `project_docs/NEXT_STEPS.md` for the current action plan, stop-gate checklist, and two-week sprint steps.
+- **Pre-Meeting Token & Agent Metrics Rule:** Before every supervisor meeting with Dr. Erez, run `python scripts/agent_metrics_tracker.py` (zero AI token cost) to refresh `project_docs/agent_metrics_report.md` and `project_docs/agent_metrics_summary.json` with exact cumulative token usage, active hours, subagent counts, and MCP status.
 - Communicate with the user in concise, practical Hebrew unless asked otherwise.
