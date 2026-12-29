@@ -1,0 +1,99 @@
+{
+  "board": "Avnet Ultra96-V2 (xczu3eg-sbva484-1-e, 2 GB LPDDR4, 100 MHz PL)",
+  "bit_exact_pass": true,
+  "evb_ddr_bytes": 11288,
+  "evb_tokens": 2822,
+  "golden_tokens": 2822,
+  "mismatches_vs_golden": 0,
+  "first_mismatch": null,
+  "evb_vs_rtl_sim_identical": true,
+  "sha256_evb_ddr": "ffaca0b38397cec6d303187345241938591869adbd2b954ea099b950016af04d",
+  "sha256_rtl_sim": "ffaca0b38397cec6d303187345241938591869adbd2b954ea099b950016af04d",
+  "empty_bin_indices": [
+    130,
+    142,
+    147,
+    228,
+    438
+  ],
+  "telemetry": {
+    "magic": "0x50323037",
+    "num_runs": 10,
+    "s2mm_bytes": 11288,
+    "s2mm_tokens": 2822,
+    "dma_mm2s_sr": "0x00001002",
+    "dma_s2mm_sr": "0x00001002",
+    "b00_words_consumed": 60000,
+    "b00_events_emitted": 2339,
+    "b00_ignored_words": 20544,
+    "b00_wrap_count": 0,
+    "b00_status": 5,
+    "b01_events_emitted": 2339,
+    "b01_bins_emitted": 483,
+    "b01_empty_bins": 5,
+    "b01_total_tokens": 2822,
+    "b01_status": 0,
+    "run_cycles": [
+      62585,
+      62612,
+      62581,
+      62582,
+      62581,
+      62582,
+      62581,
+      62581,
+      62582,
+      62612
+    ],
+    "min_cycles": 62581,
+    "max_cycles": 62612,
+    "mean_cycles": 62587.9,
+    "jitter_cycles": 31,
+    "error_code": "0x00000000"
+  },
+  "performance": {
+    "clip_duration_ms": 482.115,
+    "mean_latency_ms": 0.6259,
+    "min_latency_ms": 0.6258,
+    "max_latency_ms": 0.6261,
+    "throughput_mwords_s": 95.87,
+    "throughput_mb_s": 191.73,
+    "realtime_speedup_x": 770.3
+  },
+  "drone_gt_correlation": {},
+  "vivado_impl": {
+    "clb_luts": {
+      "used": "6220",
+      "avail": "70560",
+      "pct": 8.82
+    },
+    "clb_regs": {
+      "used": "8775",
+      "avail": "141120",
+      "pct": 6.22
+    },
+    "bram_tile": {
+      "used": "4",
+      "avail": "216",
+      "pct": 1.85
+    },
+    "dsps": {
+      "used": "0",
+      "avail": "360",
+      "pct": 0.0
+    },
+    "timing": {
+      "wns_ns": 5.85,
+      "tns_ns": 0.0,
+      "failing_setup": 0,
+      "whs_ns": 0.01,
+      "ths_ns": 0.0,
+      "fmax_mhz": 240.96
+    },
+    "power": {
+      "total_w": 1.797,
+      "dynamic_w": 1.483,
+      "static_w": 0.314
+    }
+  }
+}
